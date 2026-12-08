@@ -1,728 +1,456 @@
-# 21 best Claude connectors to use in 2026 across categories
-
-A few days ago, a friend and I were working on a project and needed a clean project diagram. I opened Excalidraw and started building it manually, moving boxes around, carving shapes, colours, and fonts and trying to make everything fit.
-
-Around five minutes later, my friend had already made a much better version. I asked him how he did it, and he showed me how he was using [Claude with connectors](https://claude.com/connectors) and an [Excalidraw ](https://excalidraw.com/)plugin as part of his workflow.
-
-That got me interested. I spent some time trying different connectors, removing the ones I rarely used, and keeping the ones that actually saved me time.
-
-This guide covers the top 21 Claude connectors that now most often come up in my workflow.
-
+---
+title: "Best Claude connectors to use in 2026"
+source: https://www.notion.so/composio/Best-Claude-connectors-to-use-in-2026-Updated-422f261a6dfe8018b2ffd9f24232836a
+notion_page_id: 422f261a-6dfe-8018-b2ff-d9f24232836a
+last_synced: 2026-12-08T11:36:12Z
 ---
 
-## What are Claude connectors?
-
-Claude connectors let Claude work with external apps and services. They can give it access to your files, messages, projects, payments, databases, and other tools while keeping the permissions of the connected account.
-
-Some come directly from the Claude Connectors Directory. Others work through remote MCP servers, and some Claude Code plugins package connectors together with skills or other features.
-
-So when I ask Claude to find a document in Drive, check a Linear issue, inspect a Stripe payment, or create something in another app, the connector gives Claude the tools it needs to do that work.
-
-```mermaid
-flowchart LR
-    A[Claude] --> B[Direct connectors]
-    A --> C[Remote MCP]
-    A --> D[Plugins]
-
-    B --> E[Google Drive]
-    B --> F[Gmail]
-    B --> G[Slack]
-
-    C --> H[Linear]
-    C --> I[Stripe]
-    C --> J[Make]
-    C --> K[Composio]
-
-    D --> L[Connector]
-    D --> M[Skills]
-    D --> N[Other plugin components]
-```
-
-Once you understand those three paths, configuring them is much easier
-
+A few days ago, a friend and I needed a clean project diagram. I was still fixing boxes and spacing in Excalidraw when he already had a better version using [Claude with connectors](https://claude.com/marketplace).
+That made me curious. I started testing connectors myself, added far too many, then removed the ones I barely used and kept only the ones that actually saved me time.
+Claude's connector library is much bigger now, with tools like *Google Drive, Gmail, Slack, Notion, HubSpot, Canva, and Figma *already available. 
+I also needed a better way to work across multiple accounts without constantly switching connections, which is where [Composio ](https://composio.dev/)became useful.
+So instead of asking what can connect to Claude, I started asking a simpler question: **which connectors are actually worth keeping?** 
+These are the ones I would start with in 2026.
 ---
-
-## How to configure Claude connectors
-
-There are three approaches I use most often. I usually start with the direct connector when one exists, then use a remote MCP when I need more control, and use a plugin when it provides a useful setup around the connector.
-
-My basic rule is:
-
-- Use **direct connectors** for common apps that Claude already lists.
-- Use **remote MCP** when the service publishes an MCP server.
-- Use **plugins** when you also want packaged skills or related tooling.
-- Prefer OAuth when the service supports it.
-- Add connectors when you have a real workflow for them.
-
-### 1. Install directly from Claude
-
-This is the easiest path for services such as Google Drive, Gmail, Slack, GitHub, Linear, and many others. Claude now includes connectors in its Customise interface, so most installs only require a few clicks and an OAuth flow.
-
-- Open Claude 
-
-   ![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_1.png)
-
-- Navigate to Customise & Select Connectors from the list 
-
-   ![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_2.png)
-
-- Click Add, Browse or Search Connectors & Select + (example: [excalidraw](https://excalidraw.com/))
-
-   ![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_3.png)
-
-- Connect & Authenticate
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_4.png)
-
-Now mention it in a prompt to use.
-
-```plain text
-Use "excalidraw" to build me a database diagram with multiple tables and rows, which 
-represents me
-```
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_5.png)
-
-This is the easiest way. For most people, I would say, start here.
-
-### 2. Add a remote MCP server
-
-If a service gives you a remote MCP URL, Claude Code can connect to it directly. This is useful for services such as Linear, Stripe, Make, Composio, and other MCP-based tools.
-
-```bash
-claude mcp add --transport http <name> <remote-mcp-url>
-```
-
-Then open Claude Code and run:
-
-```plain text
-/mcp
-```
-
-Complete the OAuth flow if the server requests it. Claude also lets you add a public remote MCP server through **Customise → Connectors → Add custom connector**.
-
-### 3. Install a Claude Code plugin
-
-Plugins are useful when the integration includes more than an MCP endpoint. A plugin can package connectors, skills, agents, hooks, or other Claude Code configuration together.
-
-For plugins in Anthropic's official marketplace, the pattern is:
-
-```bash
-/plugin install <plugin-name>@claude-plugins-official
-```
-
-Or from the terminal:
-
-```bash
-claude plugin install <plugin-name>@claude-plugins-official
-```
-
-Claude's official marketplace currently includes external integrations such as GitHub, Linear, Notion, Slack, Sentry, and others.
-
-With the setup out of the way, these are the connectors that have been most useful for me.
-
+# Best Claude connectors to use in 2026
+These are the Claude Connectors I would use from day one if I had to start over. 
+## 1. Composio
+> Connect multiple accounts of the same app to Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/01-image.png)
+You might have a work inbox, a personal inbox, and a shared company inbox. Or you might manage files across multiple Google Drive accounts.
+When you need information from different accounts from different apps, switching connections can become frustrating. You need a way to keep those accounts separate and tell Claude which one to use.
+Composio allows you to connect all your apps to Claude via a single MCP server. It becomes even more useful when you work across multiple agents like ChatGPT, Grok bot, Antigravity, etc.
+**How to install Composio to Claude**
+- Click on this link: [Claude \<\> Composio](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Composio&connectorUrl=https%3A%2F%2Fconnect.composio.dev%2Fmcp)
+- It will open the MCP modal.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/02-image.png)
+- Connector Name: Enter **Composio**
+- MCP URL: [https://connect.composio.dev/mcp](https://connect.composio.dev/mcp) (prefilled)
+Use OAuth to sign in and add the connector. 
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/03-image.png)
+After that, you do not need to connect every app before you know you need it. 
+You can just mention the tool name, and Claude can then discover available app actions and request authorisation when it needs to connect to a service.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/04-image.png)
+As you can see, I wasn't connected to Intercom, so the Composio connector reviewed the available options and offered me the option to connect.
+**Where I would use it:**
+- When you need access to more than one app, like Slack, Gmail, and HubSpot, and you don’t want to reconnect every connector when you migrate to other agents.
+- You need access to multiple data providers for SEO, enrichment, and media generation. Tools like [SEMrush](https://composio.dev/toolkits/semrush/framework/claude-cowork), [Dataforseo](https://composio.dev/toolkits/dataforseo/framework/claude-cowork), [Apollo](https://composio.dev/toolkits/apollo/framework/claude-cowork), and [Higgsfield](https://composio.dev/toolkits/higgsfield/framework/claude-cowork) without managing multiple API keys.
+- You work with multiple accounts of the same apps like[ Gmail](https://composio.dev/content/how-to-connect-multiple-gmail-accounts-to-claude-(in-2-minutes)), [Slack](https://composio.dev/content/how-to-connect-multiple-slack-workspaces-to-claude), [Notion](https://composio.dev/content/how-to-connect-multiple-notion-workspaces-to-claude), and more.
+- Connectors with deeper actions like [sending and reading Gmail attachments over 12 MB](https://composio.dev/content/read-gmail-attachments-in-claude), and sending attachments in Outlook.
+- It also overcomes connector limitations like [using QuickBooks outside the US](https://composio.dev/content/use-intuit-quickbooks-online-with-claude-outside-us) and [using Hotmail and Outlook emails in Claude Enterprise](https://composio.dev/content/how-to-use-your-personal-microsoft-account-for-microsoft-365-apps-in-claude).
+Composio is the connector when you need productivity on steroids. A single connector for every app and apis you need without maintaining integrations.
+**Get started now: **[**dashboard.composio.dev**](https://dashboard.composio.dev)
 ---
-
-## Automation
-
-Automation is where connectors became useful to me beyond simple information retrieval. These three let Claude move between apps or trigger workflows instead of stopping after giving me an answer.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **Composio** | Connects Claude to 1,000+ apps through one MCP connection | Remote MCP, plugin | Cross-app workflows |
-| **n8n** | Lets Claude work with your n8n automation layer | Remote MCP, custom connector | Self-hosted automation |
-| **Make** | Lets Claude run and manage Make scenarios | Remote MCP, custom connector | Visual automation workflows |
-
-### 1. Composio
-
-Connect Claude to 1,000+ apps
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_6.png)
-
-[**Composio**](https://composio.dev/)[ ](https://composio.dev/)gives Claude a single connection to more than 1,000 apps instead of requiring me to configure each service separately.
-
-It exposes a small set of meta-tools so Claude can find the right app, start authorisation when needed, and execute actions across services such as Gmail, Slack, GitHub, Linear, HubSpot, Notion, and Figma. I find it most useful when one workflow touches several apps.
-
-**When to use**
-
-- You regularly work across several apps.
-- You want apps to authenticate when Claude first needs them.
-- You build workflows that cross email, CRM, project, or developer tools.
-
-For Claude Code:
-
-```bash
-claude mcp add --scope user --transport http composio https://connect.composio.dev/mcp --header "x-consumer-api-key: YOUR_API_KEY"
-```
-
-Then run `/mcp` and make sure Composio is enabled. Composio can create the app authorization flow later when Claude needs a specific integration.
-
-You can also use the Composio plugin:
-
-```bash
-/plugin install composio@composio
-```
-
-Composio is the broad option. When I need more control over the automation itself, I usually reach for n8n.
-
-### 2. n8n
-
-Control self-hosted automations from Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_7.png)
-
-[**n8n**](https://n8n.io/)[ ](https://n8n.io/)lets Claude work with the automation system you already run. It can help you inspect workflows, work with executions, and manage automation without having to rebuild everything within the conversation.
-
-I like it when I want the automation logic to stay in n8n. Claude becomes another way to work with that system.
-
-**When to use**
-
-- You already use n8n.
-- You want more control over where your automation runs.
-- You want Claude Code and n8n in the same workflow.
-
-For an n8n instance exposing its MCP endpoint:
-
-```bash
-claude mcp add --transport http n8n-mcp https://<your-n8n-domain>/mcp-server/http
-```
-
-For token-based authentication, add a header:
-
-```bash
-claude mcp add --transport http n8n-mcp https://<your-n8n-domain>/mcp-server/http --header "Authorization: Bearer <YOUR_N8N_MCP_TOKEN>"
-```
-
-Then run `/mcp` and authenticate if required.
-
-If your team already prefers a visual automation builder, Make offers a similar experience with less infrastructure to manage.
-
-### 3. Make
-
-Run visual automation scenarios from Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_8.png)
-
-[**Make**](https://www.make.com/)[ ](https://www.make.com/)lets Claude work with scenarios I already created in Make. Claude can run scenarios and work with Make resources, while the actual automation remains within Make.
-
-This works well when the people managing the workflow prefer Make's visual interface.
-
-**When to use**
-
-- Your team already builds in Make.
-- You want Claude to trigger existing scenarios.
-- You prefer managed automation over running n8n yourself.
-
-Make now provides a direct OAuth-based Claude Code setup:
-
-```bash
-claude mcp add --transport http make https://mcp.make.com
-```
-
-Then run `/mcp` and complete the Make OAuth flow.
-
-Automation handles actions across systems. The next group gives Claude much better access to the software work itself.
-
-## Developer tooling
-
-These are the first connectors I would add to Claude Code. GitHub gives it repository context, Linear gives it the work around that code, and Sentry gives it production information when something breaks.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **GitHub** | Repositories, issues, PRs, branches, and code | Directory, MCP, plugin | Daily software development |
-| **Linear** | Issues, projects, cycles, and planning | Directory, MCP, plugin | Product and engineering tracking |
-| **Sentry** | Production errors, issues, and debugging context | Directory, MCP, plugin | Debugging production problems |
-
-### 4. GitHub
-
-Give Claude real repository context
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_9.png)
-
-[**GitHub**](https://github.com/)[ ](https://github.com/)gives Claude direct access to the repositories and development work I already manage there.
-
-It can work with code, issues, pull requests, and other repository information, rather than relying on whatever you paste into the conversation.
-
-For Claude Code, this is one of the first connectors I enable.
-
-**When to use**
-
-- You want Claude to work with real repository data.
-- You want it to help with issues or pull requests.
-- You use Claude Code for active development.
-
-You can install GitHub from Claude's Connectors Directory, or add GitHub's official remote MCP:
-
-```bash
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-```
-
-GitHub documents `https://api.githubcopilot.com/mcp/` as its remote MCP endpoint.
-
-Claude Code also has an official plugin:
-
-```bash
-/plugin install github@claude-plugins-official
-```
-
-Once the code is connected, Linear gives Claude the project and issue context around that code.
-
-### 5. Linear
-
-Turn planning into tracked work
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_10.png)
-
-[**Linear**](https://linear.app/)[ ](https://linear.app/)brings issues, cycles, projects, and status into Claude. Claude can read existing work and create or update issues from the same conversation where you are making the decision.
-
-I use it when a planning session needs to turn into actual tracked work before I forget the details.
-
-In fact, I'm still using it in the college project my friends and I are working on, for which we needed the project diagram
-
-**When to use**
-
-- Your engineering work already lives in Linear.
-- You want Claude to create or update issues.
-- You want current project status while planning.
-
-You can connect Linear directly from Claude's directory.
-
-For Claude Code, Linear also offers an MCP command:
-
-```bash
-claude mcp add --transport http linear-server https://mcp.linear.app/mcp
-```
-
-Then run:
-
-```plain text
-/mcp
-```
-
-and complete OAuth.
-
-Linear also provides a read-only endpoint if you do not want Claude to make changes.
-
-Planning explains what should happen. Sentry becomes useful when production tells you what actually happened.
-
-### 6. Sentry
-
-Debug against real production errors
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_11.png)
-
-[**Sentry**](https://sentry.io/)[ ](https://sentry.io/)gives Claude access to real errors and issue information from your projects. That means I can investigate a production problem in the actual context of the issue, rather than rebuilding it manually from screenshots and copied logs.
-
-The Claude connector can retrieve issues and errors, work with project information, and trigger Sentry's Seer issue-fix workflows.
-
-**When to use**
-
-- You debug production problems often.
-- You want real error context inside Claude Code.
-- You want code and monitoring data available in the same session.
-
-The easiest path is Claude's Connectors Directory. Claude Code's official marketplace also includes a Sentry integration.
-
-```bash
-/plugin install sentry@claude-plugins-official
-```
-
-That covers most of my software loop. But connectors are also becoming useful beyond developer tooling, especially in commerce.
-
-## Commerce and shopping
-
-These three show a different side of Claude connectors. Shopify is useful for real store operations, while Instacart and Uber Eats bring everyday shopping and ordering workflows into Claude.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **Shopify** | Store, product, commerce, and developer workflows | Directory, MCP, plugin | Running or building for Shopify |
-| **Instacart** | Grocery lists, products, and carts | Directory | Grocery planning |
-| **Uber Eats** | Restaurant and ordering workflows | Directory | Meal and group-order planning |
-
-### 7. Shopify
-
-Work with your store from Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_12.png)
-
-[**Shopify**](https://www.shopify.com/) lets Claude work with store information and commerce workflows. It is useful both for people operating a store and developers building Shopify projects.
-
-The exact tools you use depend on whether you are working with store operations or Shopify development.
-
-**When to use**
-
-- You manage a Shopify store.
-- You build Shopify apps or storefronts.
-- You want store or commerce context available in Claude.
-
-For normal use, connect Shopify from Claude's directory.
-
-For Shopify development, install the Dev MCP:
-
-```bash
-claude mcp add --transport stdio shopify-dev-mcp -- npx -y @shopify/dev-mcp@latest
-```
-
-Shopify also provides an official Claude Code AI Toolkit plugin:
-
-```bash
-claude plugin install shopify-ai-toolkit@claude-plugins-official
-```
-
-If Shopify covers running the store, Instacart is much simpler. I use it when the workflow starts with food planning.
-
-### 8. Instacart
-
-Turn a meal plan into a grocery cart
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_13.png)
-
-[**Instacart**](https://www.instacart.com/)[ ](https://www.instacart.com/)lets Claude move from meal ideas or recipes into an actual grocery workflow. It can help build shopping lists, work with available products, and prepare a cart.
-
-It is simple, but that is exactly why I like this type of connector.
-
-**When to use**
-
-- You plan meals in Claude.
-- You want the grocery list created from the same conversation.
-- You already use Instacart.
-
-Open the Connectors Directory, search for **Instacart**, click Connect, and complete authentication. Anthropic currently lists Instacart as a Claude connector.
-
-And if groceries are only one part of the food workflow, Uber Eats covers the restaurant side.
-
-### 9. Uber Eats
-
-Keep restaurant ordering in the same conversation
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_14.png)
-
-[**Uber Eats**](https://www.ubereats.com/) brings restaurant and ordering context into Claude. It makes the most sense when you are already discussing where to eat, what to order, or how to plan food for a group.
-
-**When to use**
-
-- You are choosing food inside Claude.
-- You are planning a group order.
-- You already use Uber Eats.
-
-Search for **Uber Eats** inside Claude's Connectors Directory and connect your account. Anthropic currently lists an Uber Eats connector.
-
-Commerce is useful, but communication connectors come up much more often in my normal workday.
-
+## Data & analytics
+### 2. Google Drive
+> Give Claude access to the files you actually work with\\
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/05-image.png)
+**Problem:**
+A lot of the information Claude needs already exists in your Google Drive. It could be a requirements document, a client presentation, a spreadsheet, or an old project brief. But finding the right file and uploading it manually takes time.
+**Solution:**
+[Google Drive](https://claude.com/marketplace/connectors/google-drive) is one of the first native connectors I would enable.
+With it, Claude can search your Drive, read file contents, upload new files, and analyse Google Docs, Sheets, Slides, and PDFs.
+This is particularly useful when you regularly work with large amounts of documentation.
+**When to use:**
+- You keep most of your work documents in Google Drive.
+- You regularly search for old files.
+- You need Claude to understand a document's contents.
+- You work with project briefs, reports, and spreadsheets.
+**Example Use Case:**
+> Find the latest requirements document for Project Atlas in my Google Drive. Read the document, summarize the requirements, identify outstanding questions, and give me links to the relevant files.
+Drive gives Claude access to your files.
+Supabase gives access when the data Claude needs lives inside the application's backend instead.
+### 3. Supabase
+> Manage your database and backend from Claude
+**Problem:**
+Developers often move between their editor and Supabase dashboard to inspect databases, logs, schemas, authentication, or backend configuration.
+This slows debugging when Claude doesn't have the same backend context.
+**Solution:**
+Supabase Connector gives Claude access to supported project and database operations.
+**When to use:**
+- Your application uses Supabase.
+- You inspect PostgreSQL data.
+- You debug backend issues.
+- You work with schemas and migrations.
+**Example prompt:**
+> Inspect my Supabase project and database schema. Identify possible indexing issues and explain what I should review. Do not apply any database changes.
+Supabase handles your application's data.
+Arca works when data is public biomedical, regulatory, and scientific records. (scientific work)
+### 4. Arca FDA, Trials & PubMed
+> Search biomedical research and regulatory information
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/06-image.png)
+**Problem:**
+Biomedical research often requires checking several regulatory, clinical, and scientific sources.
+Finding the right records across these sources can take time.
+**Solution:**
+[Arca Connecto](https://claude.com/marketplace/connectors/arca-life-sciences)r gives Claude access to public regulatory, clinical, and scientific records with citations back to the original sources.
+It can search FDA records such as approvals, warning letters, drug labels, recalls, and device information, along with [ClinicalTrials.gov](http://clinicaltrials.gov/) records and biomedical literature from PubMed and Europe PMC.
+This makes it useful for life sciences, pharma, biotech, regulatory research, and medical research where you need to trace findings back to the source.
+**When to use:**
+- You work with biomedical research.
+- You investigate FDA information.
+- You search clinical trials.
+- You need scientific literature and source citations.
+**Example prompt:**
+> Research FDA information, clinical trials, and PubMed literature related to this drug. Summarize the findings and include the original sources.
+Those connectors help Claude access data.
+The next group focuses on conversations and communication.
+---
 ## Communication
-
-This is probably the category I use most. Slack, Gmail, and Intercom often contain conversations that provide the missing context for whatever I am already asking Claude to do.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **Slack** | Searches conversations and supports messaging workflows | Directory, MCP, plugin | Team communication |
-| **Gmail** | Searches email and helps draft replies | Directory | Inbox context |
-| **Intercom** | Works with customer support conversations | Directory | Customer support |
-
-### 10. Slack
-
-Bring team conversations into Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_15.png)
-
-[**Slack**](https://slack.com/)[ ](https://slack.com/)gives Claude access to real team conversations. It can search channels and threads, find earlier decisions, summarise discussions, and help prepare messages using the surrounding context.
-
-Anthropic's current official Slack connector also supports interactive workflows such as drafting and sending messages.
-
-**When to use**
-
-- Important decisions live in Slack.
-- You frequently summarise long threads.
-- You write messages in Claude and then paste them back into Slack.
-
-The easiest path is the Connectors Directory.
-
-Slack also provides an official Claude Code plugin:
-
-```bash
-claude plugin install slack
-```
-
-The plugin configures Slack's MCP server and starts the OAuth flow.
-
-Once Slack covers internal conversations, Gmail covers external ones.
-
-### 11. Gmail
-
-Give Claude your email context
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_16.png)
-
-[**Gmail**](https://workspace.google.com/) lets Claude search email, find information inside threads, summarise conversations, and help draft replies using the messages it finds.
-
-I use it together with Google Drive because email often tells me what happened, while Drive contains the document everyone was discussing.
-
-**When to use**
-
-- You spend a lot of time searching old email.
-- You need context before drafting a reply.
-- Client or project information lives in Gmail.
-
-Open Claude's Connectors Directory, search **Gmail**, and authenticate your Google account. Gmail is available across Claude surfaces, including Claude Code.
-
-For customer conversations rather than normal email, Intercom is usually the next connector I add.
-
-### 12. Intercom
-
-Use real customer conversations inside Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_17.png)
-
-[**Intercom**](https://www.intercom.com/)[ ](https://www.intercom.com/)gives Claude access to customer support conversations and related support context. That makes it useful for finding patterns, preparing responses, or turning customer feedback into work for the product team.
-
-**When to use**
-
-- Customer conversations live in Intercom.
-- You want replies based on real support history.
-- You regularly turn support feedback into product work.
-
-Search for **Intercom** in Claude's Connectors Directory and complete authentication. Anthropic currently lists Intercom as an available connector.
-
-Once customer conversations are connected, the next useful step is giving Claude access to the systems that sales and marketing teams use to act on them.
-
-## Sales and marketing
-
-These are more specific to your work. HubSpot gives Claude pipeline context, Canva gives it a design surface, and ActiveCampaign connects it to marketing operations.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **HubSpot** | Contacts, deals, and pipeline context | Directory | Sales and CRM workflows |
-| **Canva** | Creates and edits visual content | Directory | Design and content |
-| **ActiveCampaign** | Marketing contacts, campaigns, and automations | Directory, custom MCP | Marketing operations |
-
-### 13. HubSpot
-
-Give Claude the actual deal context
-
-[**HubSpot**](https://www.hubspot.com/)[ ](https://www.hubspot.com/)lets Claude work with contacts, deals, and pipeline information. This is useful when I need to write an email, proposal, or account update and want it grounded in the customer record.
-
-**When to use**
-
-- Your sales work lives in HubSpot.
-- You need CRM context before writing.
-- You want to review pipeline information from Claude.
-
-Search **HubSpot** in Claude's Connectors Directory, connect the account, and grant only the scopes you need. Anthropic currently lists HubSpot as a Claude connector.
-
-HubSpot gives me the business context. Canva is useful when the next step is to turn that context into something visual.
-
-### 14. Canva: Create visuals without leaving Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_18.png)
-
-[**Canva**](https://www.canva.in/)[ ](https://www.canva.in/)lets Claude work with designs, decks, and other visual assets.
-
-It is especially useful if one already has a Canva brand setup and wants to move from a written brief to a visual asset without having to restart the work elsewhere.
-
-Canva is also one of Claude's interactive connectors, so some design workflows can appear directly inside the conversation.
-
-**When to use**
-
-- You make social graphics or simple presentations.
-- You already work in Canva.
-- You want Claude to help turn a brief into a design.
-
-Search for **Canva** in the Connectors Directory and connect your Canva account.
-
-And when the asset becomes part of a campaign, ActiveCampaign can connect Claude to the marketing operations around it.
-
-### 15. ActiveCampaign
-
-Work with marketing operations from Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_19.png)
-
-[**ActiveCampaign**](https://www.activecampaign.com/) lets Claude work with marketing contacts, campaigns, tags, lists, and automation-related data.
-
-I would use it when ActiveCampaign already runs the marketing workflow. Adding another system just for Claude would create more work.
-
-**When to use**
-
-- Your marketing operations already use ActiveCampaign.
-- You want campaign or contact information inside Claude.
-- You work with marketing automations often.
-
-You can install it directly from Claude's Connectors Directory. Anthropic currently lists ActiveCampaign as a connector.
-
-The next category matters even more because almost every useful workflow needs good source data.
-
-## Data and knowledge
-
-Google Drive and Notion are the two connectors I would recommend to almost anyone doing knowledge work. Snowflake becomes useful once the information you need lives in a warehouse rather than documents.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **Google Drive** | Searches Docs, Sheets, and Slides | Directory | General work context |
-| **Notion** | Searches and updates pages and databases | Directory, plugin | Team knowledge |
-| **Snowflake** | Connects Claude to warehouse data | Directory | Data and analytics |
-
-### 16. Google Drive
-
-My default context connector
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_20.png)
-
-[**Google Drive**](https://workspace.google.com/) is usually the first data connector I enable. Claude can search across Drive and work with Docs, Sheets, and Slides without me having to download a file and upload it again.
-
-It sounds basic, but I use it constantly.
-
-**When to use**
-
-- Most of your working documents live in Google Drive.
-- You often search for old documents.
-- You want Claude to use the current version of a file.
-
-Search for **Google Drive **in Claude's Connectors Directory, then connect your Google account. The current connector supports searching Drive and reading Docs, Sheets, and Slides.
-
-Drive covers files well. Notion does the same job for knowledge that lives in pages and databases.
-
-### 17. Notion
-
-Give Claude your workspace knowledge
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_21.png)
-
-[**Notion**](https://www.notion.com/)[ ](https://www.notion.com/)lets Claude search the workspace, work with pages and structured information, and write updates back when connector permissions allow.
-
-I often use Drive and Notion together because teams rarely keep everything in one place. Also, it's better to use Claude with Notion rather than Notion AI; it gives good results imo.
-
-**When to use**
-
-- Your wiki lives in Notion.
-- You use Notion databases for structured work.
-- Claude often needs information from internal pages.
-
-You can connect Notion directly from Claude's directory. The connector currently supports read and write workflows.
-
-Claude Code also lists Notion among the external integrations available through its plugin marketplace.
-
-For larger datasets, documents are no longer the right interface. That is where Snowflake fits.
-
-### 18. Snowflake
-
-Ask questions against warehouse data
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_22.png)
-
-[**Snowflake**](https://www.snowflake.com/en/) brings live warehouse data into Claude, rather than requiring me to export it to CSV files first.
-
-It makes the most sense for analytics teams and companies that already use Snowflake as a source of truth.
-
-**When to use**
-
-- Your reporting data lives in Snowflake.
-- You regularly explore warehouse data.
-- You want data available from the same Claude workflow.
-
-Search **Snowflake** in Claude's Connectors Directory and follow the setup process for your workspace. Anthropic currently lists Snowflake as a Claude connector.
-
-Once Claude can reach your business data, financial connectors become much more useful because you can connect analysis directly to transactions and payments.
-
-## Finance
-
-I keep this category small. Stripe covers most payment workflows I care about, while PayPal and Plaid are useful when the financial data already lives there.
-
-| Name | What it does | Install options | When to use |
-| --- | --- | --- | --- |
-| **Stripe** | Payments, customers, invoices, subscriptions, and balances | Directory, MCP | Product and billing operations |
-| **PayPal** | Payment and transaction data | Directory | PayPal-based payment workflows |
-| **Plaid** | Account and transaction data | Directory | Financial data workflows |
-
-### 19. Stripe
-
-Work with billing data from Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_23.png)
-
-[**Stripe**](https://stripe.com/in)[ ](https://stripe.com/in)gives Claude structured access to payment and billing data. It can work with customers, invoices, subscriptions, balances, and other Stripe resources exposed by the connector.
-
-This is one of the connectors I would add early on if I were working on a SaaS product.
-
-**When to use**
-
-- You investigate payment or subscription issues.
-- You need billing context while handling support.
-- Your product uses Stripe.
-
-You can install Stripe from Claude's Connectors Directory or connect its official remote MCP server:
-
-```bash
-claude mcp add --transport http stripe https://mcp.stripe.com/
-```
-
-Then run `/mcp` and complete authentication. Stripe documents `https://mcp.stripe.com` as its hosted MCP server.
-
-If some payments live outside Stripe, PayPal is the simple addition.
-
-### 20. PayPal
-
-Bring PayPal transaction data into Claude
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_24.png)
-
-[**PayPal**](https://www.paypal.com/in/home) gives Claude access to payment and transaction information that would otherwise require another dashboard lookup.
-
-I would add it only when PayPal is already important to the business.
-
-**When to use**
-
-- You receive a meaningful volume of payments through PayPal.
-- You often need transaction information.
-- PayPal is part of your finance workflow.
-
-Search for **PayPal** inside Claude's Connectors Directory and authenticate the account. Anthropic currently lists PayPal as a Claude connector.
-
-Plaid goes one level deeper when the workflow needs account and transaction data rather than payment processor data.
-
-### 21. Plaid
-
-Work with account and transaction data
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/21-best-claude-connectors-to-use-in-2026/image_25.png)
-
-[**Plaid**](https://plaid.com/)[ ](https://plaid.com/)provides Claude with access to account-level financial information and transaction history through its existing security model.
-
-This is more specialised than Stripe or PayPal, but it can be useful for financial products and analysis workflows.
-
-**When to use**
-
-- Your product already uses Plaid.
-- You work with transaction or account data.
-- You are building financial workflows in Claude.
-
-Search for **Plaid** in the Connectors Directory and complete its authorisation process. Anthropic currently lists Plaid as a financial-services connector.
-
-And that brings me back to the lesson I learned after trying all of these: having more connectors does not automatically improve the workflow.
-
+### 5. Gmail
+> Let Claude work with your inbox
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/07-image.png)
+**Problem:**
+Email contains a lot of information that never makes it into another system. 
+Customer requests, decisions, meeting details, invoices, and follow-ups can get buried in long email threads. Finding the relevant conversation manually takes time.
+**Solution:**
+[Gmail Connector](https://claude.com/marketplace/connectors/gmail) lets Claude search your inbox, read entire email threads, summarise conversations, and prepare replies.
+It also supports actions such as creating drafts, replying, forwarding, sending messages, and managing labels.
+I find this particularly useful when I need to understand an earlier conversation before responding.
+**When to use:**
+- You spend a lot of time searching old emails.
+- You need context before drafting a response.
+- Customer and project information lives in email.
+- You regularly handle follow-ups.
+**Example Use Case:**
+> Find all emails from the last seven days related to Project Atlas. Group them by sender, summarize the important updates, identify pending requests, and draft a reply to the latest unanswered email. Do not send it.
+Gmail covers external communication.
+Slack covers most of the internal conversations.
+### 6. Slack
+> Find important decisions buried in team conversations
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/08-image.png)
+**Problem:**
+A surprising amount of company knowledge lives inside Slack.
+Someone might discuss a feature, agree on a deadline, or report a bug. But finding that discussion again a few days later can be difficult.
+**Solution:**
+[Slack Connector](https://claude.com/marketplace/connectors/slack) gives Claude access to workspace conversations and other relevant information.
+You can ask Claude to search messages, channels, threads, files, and users. It can also send messages and create or update Slack canvases.
+This makes it useful when you need to understand what your team has already discussed.
+**When to use:**
+- Important decisions happen in Slack.
+- You regularly search old conversations.
+- You need summaries of long threads.
+- You want to find discussions about a particular project or issue.
+**Example Use Case:**
+> Search our #engineering Slack channels for discussions about Project \<name\> from the last two weeks. Identify the decisions the team made, the people responsible, and any unresolved blockers. Include links to the original conversations.
+Slack helps Claude understand what your team discusses.
+Intercom helps with conversations between customers and support teams.
+### 7. Intercom
+> Understand customer conversations and support requests
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/09-image.png)
+**Problem:**
+Support teams receive many conversations, and finding recurring issues manually can take time.
+Some customers report bugs, others ask for features, and others need help with existing problems.
+**Solution:**
+[Intercom](https://claude.com/marketplace/connectors/intercom) gives Claude access to customer conversations, tickets, and user data.
+You can search conversations and contacts, retrieve individual conversations, and bring customer context into Claude for further analysis.
+This makes it useful when you want to understand recurring support issues, customer requests, or feedback that can inform product and support work.
+**When to use:**
+- Your support team works in Intercom.
+- You want to analyse customer conversations.
+- You need to find recurring complaints.
+- You want support context before product planning.
+**Example prompt:**
+> Review Intercom conversations from the last seven days. Identify the five most common customer complaints and include links to the relevant conversations.
+Communication gives Claude the conversations.
+The next set of productivity connectors helps turn that information into schedules, documents, meetings, and project work.
+---
+## Productivity
+### 8. Google Calendar
+Google Calendar helps when those conversations need to turn into meetings.
+> Manage your schedule and coordinate meetings
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/10-image.png)
+**Problem:**
+Finding a suitable meeting time can take several steps. 
+You check your calendar, look for available slots, ask other people about their availability, and then create the event. 
+It gets even harder when you have several meetings to coordinate.
+**Solution:**
+[Google Calendar Connector](https://claude.com/marketplace/connectors/google-calendar) lets Claude search events, check availability, find free time slots, create and update events, and respond to invitations.
+You can also ask it to review meeting details and help you prepare.
+This makes it useful for scheduling meetings and managing your daily calendar.
+**When to use:**
+- You regularly schedule meetings.
+- You need to find available time slots.
+- You coordinate meetings with several people.
+- You want to review upcoming events.
+**Example Use Case:**
+> Check my Google Calendar for next week. Find three available 30-minute slots for a meeting with the product team. Consider my existing events and show me the available times. Do not create an event until I approve one.
+Calendar handles the scheduling.
+Notion handles the work that needs to be documented and kept for later.
+### 9. Notion
+> Give Claude access to your workspace knowledge
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/11-image.png)
+**Problem:**
+[Notion Connector](https://claude.com/marketplace/connectors/notion) often contains product documentation, meeting notes, research, roadmaps, and internal knowledge. The information is available, but you still need to find the correct page before you can use it.
+**Solution:**
+Notion lets Claude search and work with workspace content, including pages and databases.
+You can also create pages, update existing content, create tasks, update statuses, and add notes to databases.
+This makes it useful for teams that already use Notion as their central place for documentation and planning.
+**When to use:**
+- Your team maintains its documentation in Notion.
+- You manage product roadmaps or project databases.
+- You regularly search internal knowledge.
+- You need to understand earlier decisions before starting new work.
+**Example Use Case:**
+> Find all Notion pages related to Project Atlas. Summarize the original requirements, recent decisions, current project status, and outstanding questions. Include links to the source pages.
+Notion handles internal knowledge.
+Atlassian MCP becomes useful when that knowledge moves into engineering and project execution.
+### 10. Atlassian MCP
+> Work with Jira, Confluence, Bitbucket, and Loom from one aggregator.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/12-image.png)
+**Problem:**
+Engineering teams often keep information across several Atlassian products. 
+Requirements might live in Confluence, development work in Jira, and code in Bitbucket.
+**Solution:**
+[Atlassian MCP ](https://claude.com/marketplace/connectors/atlassian)connects Claude to Jira, Confluence, Bitbucket, Loom, and other Atlassian services through Atlassian's Rovo MCP server.
+Claude can search and read information, create and update Jira issues, work with Confluence content, and perform multi-step tasks.
+It uses your existing Atlassian permissions. The tools available for reading, writing, and deleting also depend on your organization's Rovo MCP settings.
+Claude can access core Jira, Confluence, Loom, and search tools directly. It can discover additional tools for services such as Bitbucket when needed.
+**When to use:**
+- Your engineering team uses Jira.
+- Your documentation lives in Confluence.
+- You want to search project issues and updates.
+- You need to create or update Jira issues.
+- You want Claude to understand engineering work across Atlassian services.
+**Example Use Case:**
+> Search Jira and Confluence for Project Atlas. Summarize the project status, open issues, recent updates, and related requirements. Include links to the source pages and issues.
+Atlassian handles structured project work.
+Zoom is useful when the information you need comes from a meeting instead.
+### 11. Zoom for Claude
+> Search and work with meeting information
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/13-image.png)
+**Problem:**
+Meeting information can be spread across recordings, transcripts, summaries, and other meeting assets.
+Finding the exact discussion you need can take time.
+**Solution:**
+[Zoom for Claude ](https://claude.com/marketplace/connectors/zoom-for-claude)lets Claude find meetings by topic, person, or date and bring their available meeting context into the conversation.
+It can work with transcripts, summaries, recordings, notes, and action items, and it can also search other supported Zoom content such as chat, docs, and calendar information.
+This makes it useful when important decisions or follow-ups are stored in meetings rather than in your normal documents or chat history.
+**When to use:**
+- Your team uses Zoom.
+- You need earlier meeting context.
+- You want to find decisions or action items.
+- You need to locate discussions in previous meetings.
+**Example prompt:**
+> Find Zoom meetings from the last 14 days related to Project Atlas. Summarize the main decisions and action items and include links to the available meeting sources.
+The next group deals with creating and working with visual content.
+---
+## Creative
+### 12. Canva
+> Turn written ideas into actual designs
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/14-image.png)
+**Problem:**
+I often start with a written brief or content idea.
+Then I move the content into Canva, search for a template, adjust the design, and make several changes before I get the result I want. 
+This easily takes me 3-4 hours and grinds me down.
+**Solution:**
+[Canva Connector](https://claude.com/marketplace/connectors/canva) lets Claude search existing designs, retrieve design content, generate new designs, autofill designs, and export them. 
+This is useful when you already have the brief in Claude and want to continue working on the visual content in Canva.
+Using the Canva connector reduced my time from 4 hours to 30-45 minutes, and it let me talk in natural language, which feels familiar and relaxing.
+**When to use:**
+- You regularly create social media graphics.
+- Your team uses Canva templates.
+- You create visual content for campaigns.
+- You want to turn written briefs into designs.
+**Example Use Case:**
+> Create a LinkedIn graphic using the following content. Search Canva for a suitable existing design or template, use the provided headline and supporting copy, and generate a design that follows the brand guidelines. Show me the result for review.
+Canva handles visual content creation.
+Figma is useful when the work involves existing product designs and development.
+### 13. Figma
+> Give Claude access to your design context
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/15-image.png)
+**Problem:**
+You might already have a design in Figma, but you still need to explain its layout, components, spacing, and design rules before Claude can work with it. Often the case with frontend developers.
+This creates extra work, especially when you want to turn an existing design into code.
+**Solution:**
+[Figma's MCP server](https://claude.com/marketplace/connectors/figma) lets Claude retrieve design context from Figma Design and Make files.
+You can select a frame or node and ask Claude to generate code from it. It can also retrieve variables, components, layouts, and other design information.
+Figma also supports Code Connect, which helps AI agents reuse existing components from your codebase. Its MCP server can create flowcharts, Gantt charts, and other diagrams in FigJam.
+This is particularly useful for developers and designers who want Claude to work with existing design systems.
+**When to use:**
+- You already have designs in Figma.
+- You want to generate code from selected frames.
+- You need Claude to understand existing components and variables.
+- You create flowcharts or diagrams in FigJam.
+- You want generated code to follow your existing design patterns.
+**Example Use Case:**
+> Use the selected Figma frame to understand the layout, spacing, typography, and components. Generate the corresponding React component using the existing design patterns and components in my codebase. Explain which existing components you reused and show me the generated code.
+Figma provides the design context.
+## Adobe
+> Design, edit, and combine creative assets with Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/16-image.png)
+**Problem:**
+I reach out to Adobe a lot when I need to perform creative work. But when my workflow moves across several Adobe apps, it gets clunky. 
+I might start with an image in Photoshop, move to Illustrator for vector work, use Firefly for generation, and finish the asset in Express or Premiere.
+This is a common problem for design engineers; Adobe Connector solves it.
+**Solution:**
+[Adobe Connector](https://claude.com/marketplace/connectors/adobe-creativity) brings Adobe Creative Cloud tools directly into Claude.
+With it, Claude can help orchestrate multi-step creative workflows across tools such as Photoshop, Illustrator, Firefly, Express, Premiere, Lightroom, InDesign, and Adobe Stock.
+You can also use it to edit multiple assets, adapt creative work for different platforms, and combine several Adobe tools in the same workflow.
+This makes it useful when your creative workflow already depends on Adobe apps and you want Claude to help coordinate the work without moving between each tool manually.
+**When to use:**
+- You already use Adobe Creative Cloud.
+- You work with images, vectors, layouts, or video.
+- You need to adapt assets for different platforms.
+- You regularly move between several Adobe apps.
+- You want Claude to help coordinate multi-step creative work.
+**Example prompt:**
+> Use Adobe to prepare this campaign asset for Instagram, LinkedIn, and YouTube. Keep the same visual direction, adapt the dimensions and layout for each platform, and show me the final versions for review.
+Figma is useful when Claude needs product-design context.
+Adobe is more useful when the work moves into broader creative production across images, vectors, layouts, and video.
+The next set of connectors is where I would look when the focus shifts to leads, customers, and revenue.
+---
+## Sales, Marketing, Commerce, Finance
+### 15. HubSpot
+> Give Claude access to your CRM data
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/17-image.png)
+**Problem:**
+A customer conversation makes much more sense when you know the contact, company, deal, and previous interactions. Without CRM access, you have to collect that information manually.
+**Connector:**
+[HubSpot Connector](https://claude.com/marketplace/connectors/hubspot) gives Claude access to CRM information, including contacts, companies, deals, tickets, and campaigns.
+You can search and update records, query CRM data, review communications, and analyse campaign performance.
+It is useful when you need to understand a customer's history before making a decision or preparing a follow-up.
+**When to use:**
+- Your sales team works in HubSpot.
+- You regularly review deal information.
+- You need customer context before writing emails.
+- You want to understand pipeline activity.
+- You review marketing campaign performance.
+**Example Use Case:**
+> Review the open deals in my HubSpot account. Identify deals that have had no activity in the last 14 days. Summarize the company, deal value, current stage, last interaction, and possible next steps.
+HubSpot helps with customer, campaign, and sales information.
+Shopify focuses on commerce and physical products.
+### 16. Shopify
+> Work with your store information from Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/18-image.png)
+**Problem:**
+Store information can be spread across products, orders, inventory, and customer records.
+You often have to move between several parts of the store just to answer one question.
+**Solution:**
+[Shopify Connector](https://claude.com/marketplace/connectors/shopify) lets Claude work with your Shopify store and its commerce operations.
+You can use it to manage products and orders and analyse information from your store directly in Claude.
+This is useful when you run a Shopify store and want Claude to help with everyday store management without switching between tools.
+**When to use:**
+- You operate a Shopify store.
+- You regularly check orders.
+- You need product or inventory data.
+- You want to analyse store activity.
+**Example prompt:**
+> Review recent Shopify orders and identify orders that have not been fulfilled within the expected timeframe. Group them by order date and status.
+Shopify covers online commerce.
+VistaPrint is useful when the product needs to become something physical.
+### 17. VistaPrint
+> Create custom printed products from Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/19-image.png)
+**Problem:**
+Turning a design into printed marketing material requires finding products, selecting options, uploading assets, and reviewing the result.
+**Connector:**
+[VistaPrint](https://claude.com/marketplace/connectors/vistaprint) lets Claude work with custom printed products, configurations, assets, pricing, previews, and the designs used to create them.
+You can search products and templates, configure product options, upload assets, check prices, create or edit documents, render previews, and add a selected product to your cart.
+This is useful when a digital design needs to become a physical asset, such as business cards, packaging, signage, or branded merchandise.
+**When to use:**
+- You create printed marketing material.
+- You need business cards or branded products.
+- You want to compare printing options.
+- You want to prepare a product before ordering.
+**Example prompt:**
+> Find suitable options for 500 business cards. Compare the available paper and finish options and show me the relevant prices and previews.
+Vistaprint covers customised products and orders.
+Zoho Books helps when accounting comes into the picture. 
+### 18. Zoho Books
+> Work with accounting information from Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/20-image.png)
+**Problem:**
+Accounting information is spread across invoices, bills, customers, vendors, expenses, and payments.
+You may need to open several records to understand what is outstanding.
+**Solution:**
+[Zoho Books Connector](https://claude.com/marketplace/connectors/zoho-books) lets Claude access and manage accounting and financial data using natural-language requests.
+It can work with invoices, bills, customers, vendors, payments, expenses, and other accounting records, and it can create or update supported records when your permissions allow it.
+This is useful when your business already uses Zoho Books, and you want Claude to help review or manage day-to-day accounting work.
+**When to use:**
+- You use Zoho Books.
+- You review invoices and bills.
+- You check outstanding payments.
+- You work with customer or vendor records.
+**Example prompt:**
+> Review invoices and bills from the last 30 days. Group them by payment status and identify overdue items. Do not modify any records.
+Zoho Books covers day-to-day business operations that Claude normally cannot access on its own.
+But engineering and development make all this software possible. 
+So the next category focuses on applications and deployments.
+---
+## Developer tools
+### 19. Vercel
+> Manage projects and deployments from Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/21-image.png)
+**Problem:**
+After deploying an application, you may still need to inspect deployment status, events, errors, and documentation.
+Finding all of that manually can slow down debugging.
+**Solution:**
+[Vercel](https://claude.com/marketplace/connectors/vercel) integration lets Claude work with supported Vercel project and deployment information.
+It can search Vercel documentation, manage projects and deployments, inspect deployment information, and analyse logs when you need to understand why a deployment failed or behaved differently than expected.
+I use it when  Claude is already helping with my code, and I want it to understand what is happening during deployment as well. 
+In fact, I use it to deploy and monitor my websites.
+**When to use:**
+- You deploy applications through Vercel.
+- You inspect deployment status.
+- You investigate deployment errors.
+- You manage several projects.
+**Example prompt:**
+> Review the latest deployments in my Vercel account. Identify failed deployments and summarize the available error information.
+Vercel helps Claude understand what happened during deployment.
+Sentry is useful when you need to see what happens after that deployment reaches production.
+### 20. Sentry
+> Debug production errors with Claude
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/21-best-claude-connectors-to-use-in-2026/22-image.png)
+**Problem:**
+A deployment can succeed, and the application can still fail after users start using it.
+When that happens, you might need to check errors, traces, logs, affected users, and recent events before you understand what went wrong.
+**Solution:**
+[Sentry Connector ](https://claude.com/marketplace/connectors/sentry)gives Claude access to production debugging context.
+Through Sentry's MCP server, Claude can work with issues, events, traces, and Sentry's Seer analysis. 
+It can also search production telemetry using natural-language requests instead of requiring you to build each Sentry query manually.
+This is useful when Claude is already helping with the code, and you want it to see what is actually happening in production.
+**When to use:**
+- You monitor applications with Sentry.
+- You need to investigate production errors.
+- You want to find issues affecting users.
+- You need traces or logs while debugging.
+- You want Claude to investigate what changed around an error.
+**Example prompt:**
+> Search Sentry for unresolved errors affecting the checkout flow in the last 24 hours. Identify the issues affecting the most users, review the available traces and error context, and summarize the most likely causes. Do not change any alerts or project settings.
+Sentry helps it understand what happens after the application is running.
+Sentry closes the list by adding production debugging to a set of connectors that already cover email, files, meetings, design, sales, commerce, research, development, and finance.
+Now that you know which connectors are useful, here is my final take on connectors and where composio wins.
+---
 ## Conclusion
-
-Skills and connectors only matter when they remove friction you feel every day. Start with the foundation set that matches how you already work:
-
-- **Context layer:** Google Drive + Notion + Gmail
-- **Execution layer:** Composio, Zapier or n8n + the one CRM or store you use (HubSpot or Shopify)
-- **Money layer:** Stripe
-
-Add the rest only when a specific workflow keeps forcing you out of Claude. Selective beats exhaustive.
-
-The directory will keep on growing, but the ones that stay useful are the ones that earn their place in daily life.
-
-## Sources {toggle="true"}
-
-	- Claude connectors overview: [https://claude.com/docs/connectors/overview](https://claude.com/docs/connectors/overview)
-	- Claude connector setup and management: [https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
-	- Claude unified skills, connectors, and plugins directory: [https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)
-	- Claude Code plugin marketplace: [https://code.claude.com/docs/en/discover-plugins](https://code.claude.com/docs/en/discover-plugins)
-	- Claude Connectors Directory: [https://claude.com/connectors](https://claude.com/connectors)
-	- Composio Connect docs: [https://docs.composio.dev/docs/composio-connect](https://docs.composio.dev/docs/composio-connect)
-	- Make MCP docs: [https://developers.make.com/mcp-server](https://developers.make.com/mcp-server)
-	- GitHub MCP docs: [https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server)
-	- Linear MCP docs: [https://linear.app/docs/mcp](https://linear.app/docs/mcp)
-	- Slack MCP docs: [https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/)
-	- Shopify AI Toolkit: [https://shopify.dev/docs/apps/build/ai-toolkit](https://shopify.dev/docs/apps/build/ai-toolkit)
-	- Stripe MCP docs: [https://docs.stripe.com/mcp](https://docs.stripe.com/mcp)
-	- Style reference used for this article: [https://composio.dev/content/top-grok-build-cli-skills-plugins](https://composio.dev/content/top-grok-build-cli-skills-plugins)
+Claude's connector library is already good enough for most everyday workflows.
+I would start with Google Drive, Gmail, Google Calendar, Slack, and Notion because they cover much of everyday work.
+- If you work in sales, HubSpot is useful. 
+- For design and development, Canva and Figma cover different needs. 
+- For engineering teams, Atlassian MCP gives Claude access to Jira, Confluence, Bitbucket, and Loom.
+- For communication and meetings, Gmail, Slack, Google Calendar, and Zoom cover email, team conversations, scheduling, and meeting context.
+- For sales and marketing, HubSpot and Lena help with CRM work, deals, campaigns, and paid social.
+- For design and creative work, Canva and Figma cover content creation, product design, and design-to-code workflows.
+- For engineering teams, Atlassian MCP, Supabase, Vercel, and Sentry cover project management, backend work, deployments, and production debugging.
+- For commerce and business operations, Shopify, VistaPrint, and Zoho Books cover stores, printed products, and accounting.
+- For specialised research, Arca gives Claude access to public biomedical, clinical, and regulatory information.
+If you manage several Gmail or Google Drive accounts, or need to work across multiple services securely and hassle-free, Composio's multi-account setup and Composio Services are worth exploring.
+But the bottom line is this: You don't need to enable every connector in the directory.
+Start with the apps you already use, identify the tasks you repeat, and connect the tools that help Claude handle those tasks. 
+---
+## Sources
+- [Claude Connector Directory](https://claude.com/marketplace/connectors-plugins): Official directory of available connectors.
+- [Claude Connector Setup Guide](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities): How to browse, connect, and manage connectors.
+- [Composio Connect Documentation](https://docs.composio.dev/docs/composio-connect): How to connect Composio through one remote MCP endpoint.
+- [Managing Multiple Connected Accounts](https://docs.composio.dev/docs/authentication/managing-multiple-connected-accounts): Multi-account mode, aliases, and account selection.
+- [Multiple Gmail Accounts with Claude](https://composio.dev/content/how-to-connect-multiple-gmail-accounts-to-claude-(in-2-minutes)): Gmail account setup walkthrough.
+- [Multiple Google Drive Accounts with Claude](https://composio.dev/content/how-to-connect-multiple-google-drive-accounts-to-claude): Google Drive account setup walkthrough.
+- [Google Drive Connector](https://claude.com/marketplace/connectors/google-drive): Official connector capabilities.
+- [Gmail Connector](https://claude.com/marketplace/connectors/gmail): Official connector capabilities.
+- [Google Calendar Connector](https://claude.com/marketplace/connectors/google-calendar): Official connector capabilities.
+- [Slack Connector](https://claude.com/marketplace/connectors/slack): Official connector capabilities.
+- [Notion Connector](https://claude.com/marketplace/connectors/notion): Official connector capabilities.
+- [HubSpot Connector](https://claude.com/marketplace/connectors/hubspot): Official connector capabilities.
+- [Canva Connector](https://claude.com/marketplace/connectors/canva): Official connector capabilities.
+- [Figma Connector](https://claude.com/marketplace/connectors/figma): Official connector capabilities.
+- [Atlassian MCP Connector](https://claude.com/marketplace/connectors/atlassian): Official connector capabilities.

@@ -1,5 +1,5 @@
 ---
-title: "Pipedream to Composio"
+title: "How to migrate Pipedream workflows to Composio"
 source: https://www.notion.so/composio/Pipedream-to-Composio-432f261a6dfe805a89d6d6ccf85b2b3e
 notion_page_id: 432f261a-6dfe-805a-89d6-d6ccf85b2b3e
 last_synced: 2026-12-10T13:56:44Z

@@ -1,211 +1,336 @@
 ---
-title: "Top 10 Design Skills for Claude Code and Codex"
-source: https://www.notion.so/composio/top-design-skills-357f261a6dfe8044afd2e3ae99759268
-notion_page_id: 357f261a-6dfe-8044-afd2-e3ae99759268
-last_synced: 2026-05-05T17:44:12Z
+title: "10 Best Design Skills for Claude Code and Codex"
+source: https://www.notion.so/composio/10-Best-Design-Skills-for-Claude-Code-and-Codex-433f261a6dfe80e7ae55d2d8152b2ac5
+notion_page_id: 433f261a-6dfe-80e7-ae55-d2d8152b2ac5
+last_synced: 2026-12-14T10:39:44Z
 ---
 
-Ask Claude Code or Codex to build a landing page and you get the same thing every time. Inter font. Purple gradient on white. Four cards in a grid. A faint hover state if you're lucky. Anthropic calls it distributive convergence. OpenAI's frontend team calls it high-frequency patterns from training data. The result is the same: every prompt produces the median, and the median is exhausted.
+> **Updated December 2026:** We swapped out about half of the old list. OpenAI took down its frontend skill, some of the old picks just aren't used much anymore, and a bunch of new design skills took off on GitHub. This version is based on what people are actually using right now.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/22ca518fa1.jpg)
+> TL;DR
+>
+> - Claude Code and Codex still default to the same look: purple gradient, Inter, four cards in a grid. Design skills override that default with explicit constraints.
+> - Start with Anthropic's frontend-design for UI. It is the floor, it is free, and it now sits at around 1.2M installs.
+> - Add Impeccable to critique and polish an existing UI, and Taste Skill when you want a new marketing page with real art direction.
+> - Design is more than web pages. Figma and Google now ship official skills that let agents work inside their design tools, and there are great skills for posters, logos, diagrams and video.
+> - Skills streamline what you already know about design. They do not replace taste.
 
-Skills are the workaround. They're SKILL.md files that ship with both Claude Code and Codex, loaded into context when relevant, and they override the model's default aesthetic instincts with explicit constraints. Some are aesthetic presets that fall apart the moment your project drifts from their assumed shape. Some encode the discipline that experienced designers carry in their heads. The good ones compound across a thousand prompts. The bad ones are decoration.
+If you've done any design with Claude Code or Codex, whether a dashboard or a landing page, they will look almost identical. Purple and white gradient, Inter font, same colour palette. Four cards in a grid. A faint hover state if you're lucky.
 
-Below are ten skills worth installing across both agents, scored 1 to 10 from a senior designer's perspective. Senior designers care about constraints, feedback loops, and process discipline more than they care about how pretty the output looks. A 10 means the skill changes what gets produced even when nobody's prompting it carefully. A 7 means it works but reads as a band-aid.
+At this point anyone can spot a vibe-coded page. Every prompt produces the median, and the median is exhausted.
 
----
+So what's the solution? Skills. They are [SKILL.md](http://skill.md/) files that work in Claude Code, Codex, Cursor and pretty much every other coding agent now. They load into context when relevant and override the model's default aesthetic instincts with explicit constraints.
 
-## 1. [frontend-design (anthropic) and frontend-skill (openai)](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+A lot has changed since the first version of this post. Design skills became some of the most-starred repos on GitHub this year. And they are not just about web pages anymore: there are now skills that design inside Figma and Google Stitch, make posters and logos, draw diagrams and even render video.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/d7126461a0.png)
+Below are the 10 skills worth installing right now. It's a mix of what the community is installing most and the official picks that actually matter. Each one covers a different job, so you won't find two skills doing the same thing. If Codex is your main agent, we have a separate roundup of Codex skills worth installing, and one for Claude Code skills.
 
-the canonical starting point on both sides. anthropic's version has 277,000+ installs as of march 2026 and explicitly bans Inter, Roboto, Arial, and Space Grotesk. [openai's parallel skill](https://github.com/openai/skills/tree/main/skills/.curated/frontend-skill) for codex was published alongside gpt-5.4 with similar guardrails: no generic SaaS card grid as the first impression, no carousel without narrative purpose, no app UI made of stacked cards instead of a real layout.
+And if your design work is spread across Figma, Linear, Notion and Slack, stick around for the section after the list on connecting all of them to your agent.
 
-### **what it does**
+Let's get into it.
+
+![](https://framerusercontent.com/images/5ilv71ClKtsegl8rWADMILyTugU.jpg)
+
+## Which design skill should you use?
+
+Start with the first two. The rest depend on what you are making.
+
+| Skill | Best for | Works with |
+| --- | --- | --- |
+| frontend-design | Everyone. The baseline aesthetic guardrail for UI | Claude Code, Codex, Cursor |
+| Impeccable | Critiquing and polishing existing UI | Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode |
+| Figma's official skills | Letting the agent design directly in Figma | Claude Code, Codex, Cursor |
+| Taste Skill | Art-directed marketing and company sites | Claude Code, Codex, Cursor |
+| Google Stitch skills | Designing in Stitch and keeping a [DESIGN.md](http://design.md/) in sync | Claude Code, Codex, Cursor, Gemini CLI, Antigravity |
+| Anthropic's Design plugin | Critique, UX copy, research synthesis and dev handoff | Claude, Claude Code |
+| Canvas Design | Posters, covers and social graphics | Claude Code, Codex, Cursor |
+| Logo Design | Logos and brand identity | Claude Code, Codex, Cursor, Gemini CLI, Copilot |
+| Diagram Design | On-brand diagrams that don't look AI-made | Claude Code, Codex, Cursor, Copilot |
+| HyperFrames | Motion graphics, slides and video | Claude Code, Codex, Cursor, Gemini CLI |
+
+### How to install a design skill
+
+Most skills here install one of three ways. Run the command in your project root, then start a new session so the agent picks the skill up.
+
+- The skills CLI, which works across most agents: `npx skills add owner/repo`
+- A Claude Code marketplace: `/plugin marketplace add owner/repo`, then `/plugin install` from the list it returns
+- A skill's own installer, like `npx impeccable install`
+
+Confirm the skill loaded by asking the agent which skills it currently has in context. If it does not list the one you just added, restart the session.
+
+## 1. [Frontend-design (Anthropic)](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/01-image.jpg)
+
+Still the canonical starting point for UI, and now with roughly 1.2M installs, up from 277k back in March. It makes the model commit to an aesthetic direction before writing any CSS, and it bans the fonts and layouts that give vibe-coded pages away.
+
+OpenAI's parallel frontend-skill is no longer an option. OpenAI removed it from openai/skills in April and deprecated the whole repo in June. On Codex, just install Anthropic's version through the skills CLI. It works fine there.
+
+### What frontend-design does: Bans overused fonts and forces an aesthetic direction
 
 - Bans overused fonts (Inter, Roboto, Arial, Space Grotesk) before any code is written
-- Forces the model to commit to an explicit aesthetic direction up front — brutalist, editorial, retro-futuristic, maximalist
-- Codifies failure modes to reject: carousels without narrative, generic SaaS card grids, app UIs built from stacked cards
-- Provides litmus checks — single visual anchor per screen, scannable headlines, motion only where it adds hierarchy
+- Forces the model to commit to an explicit aesthetic direction up front: brutalist, editorial, retro-futuristic, maximalist
+- Calls out common AI design clichés by name, including motion overload
+- Provides litmus checks: one visual anchor per screen, scannable headlines, motion only where it adds hierarchy
 
-<callout icon="💡">
-	**NB:** banning fonts is a band-aid for a training-data problem, not a design philosophy. seniors know taste comes from understanding constraints, not from a blocklist. still the right starting point because it's the floor everyone agrees on.
-</callout>
-install: `claude plugin add anthropic/frontend-design` / `frontend-skill` inside codex.
+Best for: everyone building UI. This is the floor, not the ceiling.
 
-## 2. [impeccable](https://impeccable.style/) 
+> 💡NB: banning fonts is a band-aid for a training-data problem, not a design philosophy. Seniors know taste comes from understanding constraints, not from a blocklist. Still the right starting point, because it's the floor everyone agrees on. It just isn't the whole answer anymore.
+>
+> install: `/plugin install frontend-design@claude-plugins-official` in Claude Code, or `npx skills add anthropics/skills --skill frontend-design` for Codex, Cursor and others.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/7e36ef6e10.png)
+## 2. [Impeccable](https://impeccable.style/)
 
-Most design skills, including Anthropic's own frontend-design skill, collapse everything into one vocabulary, but a landing page and a dashboard live by contradictory rules. impeccable runs in two modes (brand and product) with commands like `typeset`, `colorize`, `bolder`, `quieter` that adjust based on which one you're in. Works with Cursor, Claude Code, Gemini CLI, and Codex CLI.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/02-image.jpg)
 
-### **what it does**
+Most design skills collapse everything into a single vocabulary, but a landing page and a dashboard live by contradictory rules. Impeccable still treats them as separate problems, with brand and product modes.
 
-- Runs in two distinct modes: brand (marketing, portfolios, editorial) and product (app UI, dashboards, internal tools)
-- Bundles 23 commands in one skill: `typeset`, `colorize`, `animate`, `layout`, `bolder`, `quieter`, `delight`
-- Ships with 27 deterministic anti-pattern detection rules across typography, color, layout, and motion
-- Works across Claude Code, Cursor, Codex CLI, and Gemini CLI without separate configs
+It has also grown a lot since May. Stars nearly doubled to around 125k, the command list now sits at about 24, and the anti-pattern detector went from 27 rules to roughly 60. In a Subframe study of over a thousand Reddit threads, it was the most-recommended design skill by a wide margin.
 
-<callout icon="💡">
-	**NB:** the brand-vs-product split is exactly how seniors actually think. a marketing site and an internal admin tool need opposite things, and most skills pretend they don't. one of the few that respects the distinction.
-</callout>
-install: `npx skills add pbakaus/impeccable`.
+### What Impeccable does: A design vocabulary for critiquing and polishing UI
 
-## 3. [figma implement-design](https://github.com/openai/skills/tree/main/skills/.curated/figma-implement-design) 
+- Runs in two modes: brand (marketing, portfolios, editorial) and product (app UI, dashboards, internal tools)
+- Bundles about 24 commands, including `critique`, `audit`, `polish`, `typeset`, `bolder`, `quieter`, `animate`, `harden`
+- Ships about 60 deterministic anti-pattern rules across typography, colour, layout and motion
+- Captures your design decisions into a [DESIGN.md](http://design.md/), and now handles native iOS and Android screens too
+- Works across Claude Code, Cursor, Codex, Gemini CLI, Copilot and OpenCode
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/00769c157f.png)
+Best for: anyone improving an existing UI, and teams who ship both a marketing site and a product.
 
-for when the figma file already exists and you want faithful translation instead of riffing. on codex it ships as `figma-implement-design`. on claude code there's a parallel public figma skill that gives Claude a more structured way to move from design to implementation so the gap between what was designed and what gets built stays as small as possible.
+> 💡NB: the brand-vs-product split is exactly how seniors actually think. In head-to-head tests it is also the one skill that visibly changes a design instead of just tidying it. Heads up: Impeccable Pro (with the new Loop feature, \$20/mo) launched on Dec 10, but the core skill stays free and open source.
+>
+> install: `npx impeccable install` or `npx skills add pbakaus/impeccable`.
 
-### **what it does**
+## 3. [Figma's official skills](https://github.com/figma/mcp-server-guide)
 
-- Translates Figma files into production code that respects your existing design system
-- Handles multiple states per design (hover, selected, empty, loading) without separate prompts
-- Pairs natively with Playwright to verify visual fidelity across viewport sizes
-- Reduces the gap between what was designed and what gets shipped
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/03-image.jpg)
 
-<callout icon="💡">
-	**NB:** the gap between design intent and shipped UI is where junior teams lose all their craft. anything that closes it is high value. pair with playwright for verification.
-</callout>
-## 4. [playwright / webapp-testing](https://github.com/ComposioHQ/awesome-codex-skills/tree/master/webapp-testing)
+The old version of this list had a skill for turning Figma files into code. Figma now goes the other way too. Through its `use_figma` tool, Claude Code, Codex and other MCP clients can create and edit design assets that stay linked to your design system.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/bc7b191c57.png)
+In other words, the agent doesn't just read your Figma file anymore. It can design in it.
 
-with playwright wired in, Codex can open the app in a real browser, compare the implementation to your screenshots for different screen sizes, and iterate on layout or behavior until the result is closer to the target. claude code gets the same loop through MCP, where Claude Code opens a headless browser, navigates through the application, takes screenshots of every page, and then runs the design review skill against those screenshots autonomously.
+You will find all the skills in the [`skills`](https://github.com/figma/mcp-server-guide/tree/main/skills) sub-directory.
 
-### **what it does**
+### What Figma's skills do: Let the agent work directly on the Figma canvas
 
-- Opens the app in a real headless browser and screenshots every page automatically
-- Compares implementation against reference screenshots across multiple viewports
-- Iterates on layout and behavior until visuals match the target without manual review
-- Verifies state transitions, navigation flows, and responsive breakpoints
+- `/figma-use` is the foundation skill that every other Figma skill builds on
+- `/figma-generate-design` creates new designs using your existing components and variables
+- `/figma-generate-library` builds or updates a design system library from your codebase, including tokens, light/dark themes and components
+- Also ships design-to-code skills for going from a Figma frame to production code
+- Community skills build on top, like `/create-voice` from Uber's Ian Guisard, which generates screen reader specs
 
-<callout icon="💡">
-	**NB:** the visual feedback loop is the single highest-leverage thing you can give an agent doing design work. without it, you're trusting a blind model. with it, the model can grade itself. nothing else in this list comes close.
-</callout>
-## 5. [designer skills collection (owl-listener)](https://github.com/Owl-Listener/designer-skills) 
+Best for: teams whose source of truth is a real Figma file and design system.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/92fb59f5a9.png)
+> 💡NB: the gap between design intent and shipped UI is where junior teams lose all their craft. This closes it from both sides. Two catches: writing to the canvas needs a paid or Education Figma plan, and Figma has said it will eventually become a usage-based paid feature. It is free while in beta.
+>
+> install: `claude plugin install figma@claude-plugins-official` sets up Figma's MCP server and its skills together.
 
-63 design skills and 27 commands organised into 8 plugins covering research, systems, strategy, UI, interaction design, prototyping and testing, design ops, and the everyday toolkit stuff like writing rationale and building case studies. Commands chain skills together so /discover runs a full research discovery cycle, /strategize builds a UX strategy from vision through to metrics, and /handoff generates a developer handoff package with measurements, behaviours, edge cases, and a QA checklist.
+## 4. [Taste Skill](https://github.com/Leonxlnx/taste-skill)
 
-### **what it does**
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/04-image.jpg)
 
-- 63 skills across 8 plugins: research, systems, strategy, UI, interaction, prototyping, design ops, toolkit
-- 27 commands chain skills into full workflows — `/discover`, `/strategize`, `/handoff`
-- Generates dev handoff packages with measurements, behaviors, edge cases, and QA checklists
-- Encodes scaffolding for writing design rationale and building case studies
+The fastest-growing design skill of the second half of 2026, now at roughly 128k stars. It hit #1 on weekly GitHub Trending for JavaScript in November. That is some insane growth.
 
-<callout icon="💡">
-	**NB:** strong on process, weaker on taste. the value is in the unglamorous parts (handoff specs, rationale writing, QA checklists) that juniors skip and seniors live by.
-</callout>
-install: `/plugin marketplace add Owl-Listener/designer-skills`.
+Version 2 rebuilt it around curated references instead of rules. It deals three art directions based on a study of 247 hand-picked sites, builds with real credited images, then checks the page in headless Chrome at three widths and fixes what it finds.
 
-## 6. [theme-factory (composio's awesome-codex-skills)](https://github.com/ComposioHQ/awesome-codex-skills/tree/master/theme-factory)
+### What Taste Skill does: Art direction from real references, verified in a browser
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/bc7b191c57.png)
+- Picks three art directions per build from 20 researched directions
+- Builds with real, credited images instead of placeholder gradients
+- Screenshots the page at three widths and fixes the top problems over up to three rounds
+- Since v2.1, also handles dashboards and app screens
 
-Creates reusable theme tokens and palettes. cleanest way to stop the agent from inventing one-off color values every component.
+Best for: new marketing and company sites where you are happy to trade time and tokens for a stronger result.
 
-### **what it does**
+> 💡NB: this is the closest thing to hiring an art director, and it is slow like one. A typical build runs 30 to 45 minutes and a few hundred thousand tokens, and it needs Node 22 and Chrome. Also worth knowing: its own blind test scored 7.7 against 7.8 for no skill at all. Taste is still taste.
+>
+> install: `/plugin marketplace add Leonxlnx/taste-skill`, then `/plugin install taste-skill@taste-skill`. Or `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`.
 
-- Generates reusable theme tokens — colors, spacing scales, typography ramps
-- Outputs CSS variable systems with consistent naming conventions
-- Produces palette variations (light, dark, high-contrast) from a single source
-- Stops the agent from inventing one-off hex values for every new component
+## 5. [Google Stitch skills](https://github.com/google-labs-code/stitch-skills)
 
-<callout icon="💡">
-	**NB:** theme tokens are foundational. a system without them is just a mood board. surprised this skill isn't more widely installed.
-</callout>
-## 7. [design process pack (julian oczkowski)](https://medium.com/@julian.oczkowski/7-claude-code-design-skills-that-follow-a-real-design-process-b871b8673d05)
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/05-image.jpg)
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/5756d06f7a.png)
+Figma isn't the only design tool your agent can work in now. Google's stitch-skills repo gives agents a set of official workflows for Stitch, Google's AI design tool, and it's one of the most-starred design repos on GitHub this month.
 
-7 skills that follow a professional design workflow from vague idea to working, accessible, reviewed frontend. requirements gathering → design brief → information architecture → design tokens → task decomposition → frontend generation → review. the requirements skill is the unglamorous hero: the LLM becomes relentless and stress-tests your requirements before a single line of code gets written, and you might spend 20 minutes answering questions, which is the point.
+What makes it stand out is how much of it revolves around [DESIGN.md](http://design.md/): a plain-markdown file that describes your brand's colours, type, spacing and components so any agent can follow them. Google open-sourced the [DESIGN.md](http://design.md/) spec in April, and these skills read, write and apply it.
 
-### **what it does**
+### What Stitch skills do: Design in Stitch, and keep your design rules in one file
 
-- 7 skills covering the full flow: requirements gathering, design brief, IA, tokens, task decomposition, generation, review
-- Requirements skill stress-tests your input with 20+ minutes of questions before any code is generated
-- Design review skill runs autonomously when paired with Playwright MCP
-- Output mirrors a real professional design workflow rather than a vibe-coded prompt loop
+- About 16 skills split into three plugins: design, build and utilities
+- `code-to-design` turns existing React or Vue code into an editable Stitch design
+- `extract-design-md` pulls a [DESIGN.md](http://design.md/) out of your frontend source code
+- `design-md` writes a [DESIGN.md](http://design.md/) from a Stitch project, and `manage-design-system` applies it across screens
+- `stitch-loop` builds page after page in the same style, so page 8 still matches page 1
 
-<callout icon="💡">
-	**NB:** the requirements-first ordering is the whole game. juniors prompt-first, seniors spec-first. this skill enforces the discipline that experienced designers carry in their heads.
-</callout>
-## 8. [composio connect](https://composio.dev/) 
+Best for: teams already using Stitch, and anyone who wants their design rules in one file every agent can read.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/8f21dd2851.png)
+> 💡NB: [DESIGN.md](http://design.md/) is quietly becoming the way agents agree on what your brand looks like. Rules tell the agent what not to do. A [DESIGN.md](http://design.md/) tells it what to do. If you don't use Stitch, the VoltAgent awesome-design-md repo has ready-made ones for brands like Stripe and Linear to learn from. One catch: every Stitch skill needs the Stitch MCP server connected.
+>
+> install: `npx skills add google-labs-code/stitch-skills`, or as Claude Code plugins with `npx plugins add google-labs-code/stitch-skills --target claude-code`.
 
-Connects Codex to apps like GitHub, Slack, and Notion. Lets it work beyond your local repo and across the apps you already use. Useful when your work lives across tools, not just inside the repo. for designers this means the agent can pull assets and specs from figma, sync tokens to linear, post review screenshots to slack.
+## 6. [Anthropic's Design plugin](https://github.com/anthropics/knowledge-work-plugins/tree/main/design)
 
-### **what it does**
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/06-image.jpg)
 
-- Connects Codex and Claude Code to 1000+ apps via the Composio CLI — GitHub, Slack, Notion, Figma, Linear, and more
-- Pulls Figma assets and design specs directly into the agent's context
-- Syncs design tokens across Linear, Notion, and your repo without manual copy-paste
-- Posts review screenshots and progress updates to Slack channels automatically
+Everything above is about pixels. This one is about the rest of a designer's job: the critique, the copy, the research and the handoff.
 
-<callout icon="💡">
-	**senior take:** not a craft skill, but design rarely lives in one tool. seniors spend half their time stitching across figma, notion, linear, and slack. anything that automates that stitching frees up time for the actual thinking.
-</callout>
-## 9. [excalidraw diagram skill](https://github.com/coleam00/excalidraw-diagram-skill) 
+It bundles Anthropic's design skills into one official plugin. It works in Claude and in Claude Code, and it can pull designs straight from Figma.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/6b9bd427b9.png)
+### What the Design plugin does: The designer's process, from research to handoff
 
-most agent-generated diagrams are placeholder garbage. this one isn't. The Excalidraw skill generates a diagram you can actually share, not a placeholder you'd redraw yourself.
+- `/critique` gives structured feedback on usability, visual hierarchy, accessibility and consistency
+- `/ux-copy` writes and reviews microcopy, error messages, empty states and onboarding flows
+- `/research-synthesis` turns interviews, surveys and usability tests into actionable insights
+- `/handoff` generates developer specs: measurements, tokens, states, interactions and edge cases
+- `/accessibility` and `/design-system` cover WCAG audits and design system upkeep
 
-### **what it does**
+Best for: designers who own the process end to end, not just the pixels.
 
-- Generates Excalidraw-format diagrams that open natively in Excalidraw, not just screenshots
-- Supports flowcharts, system architecture, sequence diagrams, and ER diagrams
-- Produces `.excalidraw` files you can share, edit, and version-control
-- Works across Claude Code and Codex via the standard SKILL.md format
+> 💡NB: strong on process, and that is the point. The value is in the unglamorous parts, like handoff specs, UX copy and research synthesis, that juniors skip and seniors live by. It's also an easy way to cover accessibility without a separate skill.
+>
+> install: `claude plugin marketplace add anthropics/knowledge-work-plugins`, then `claude plugin install design@knowledge-work-plugins`.
 
-<callout icon="💡">
-	**senior take:** narrow scope, high quality output. a senior would rather have one skill that produces shareable diagrams than ten that produce pretty mermaid charts no one reads.
-</callout>
-install: `npx skills add https://github.com/coleam00/excalidraw-diagram-skill --skill excalidraw-diagram`.
+## 7. [Canvas Design (Anthropic)](https://github.com/anthropics/skills/tree/main/skills/canvas-design)
 
-## 10. [accesslint](https://github.com/accesslint/claude-marketplace) 
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/07-image.jpg)
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/assets/top-design-skills/043a69cff6.png)
+Not everything you design is a web page. Canvas Design makes static visuals instead: posters, covers and social graphics, built with deliberate typography, grid and colour.
 
-High skill quality, focused scope. Useful for any UI/UX engineer who takes accessibility seriously, design system teams that need to enforce WCAG compliance, and developers preparing for accessibility audits. handles contrast checks, semantic HTML review, color-only-signal detection.
+It starts by writing a short design philosophy for the piece, then builds a composition that actually expresses it. So you get something with a point of view, not just a stock-looking banner.
 
-### **what it does**
+### What Canvas Design does: Posters, covers and social graphics
 
-- Color contrast checks against WCAG AA and AAA thresholds
-- Semantic HTML review — heading hierarchy, ARIA usage, form label associations
-- Detects color-as-only-signal patterns in status indicators, links, and error states
-- Flags accessibility regressions before shipping instead of after a failed audit
+- Writes a design philosophy first, then composes the visual around it
+- Exports finished pieces as PNG or PDF
+- Covers launch graphics, event posters, book and report covers, and social assets
+- Lives in Anthropic's official skills repo, which gained over 16k stars in the past month alone
 
-<callout icon="💡">
-	**senior take:** the unsexy stuff that separates seniors from juniors. nobody installs this until they fail an audit, and by then they've shipped a dozen accessibility regressions. install it before you need it.
-</callout>
-install: `git clone https://github.com/accesslint/claude-marketplace.git && cp -r claude-marketplace/plugins/accesslint/skills/* ~/.claude/skills/`.
+Best for: founders and small teams who need on-brand graphics without opening a design tool.
 
----
+> 💡NB: the philosophy-first step is what makes this work. Juniors start with a layout. Seniors start with an idea and let the layout follow. This skill makes the agent do the same.
+>
+> install: `npx skills add anthropics/skills --skill canvas-design`
 
-**summary scoreboard for skim readers:** playwright/webapp-testing 10, impeccable 9, accesslint 9, oczkowski's pack 9, theme-factory 8, designer skills collection 8, figma implement-design 8, frontend-design 7, composio connect 7, excalidraw 7.
+## 8. [Logo Design](https://github.com/kaankiziltug/logo-design-skill)
 
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/08-image.jpg)
 
----
+Ask a coding agent for a logo and you'll usually get a gradient circle with a letter in it. This skill fixes that.
 
-## FAQs
+It turns your agent into a disciplined identity designer, taking you from the first brief to production-ready SVG files and brand guidelines. It's at about 9k stars, smaller than the giants above, but it's the go-to in its niche.
 
-### Why does every AI-generated landing page look the same?
+### What Logo Design does: Logos and brand identity, from brief to SVG
 
-It's a training-data problem the article calls "distributive convergence" (Anthropic's term) or "high-frequency patterns from training data" (OpenAI's). Models default to the median of what they've seen — Inter font, purple-on-white gradients, four-card grids, faint hover states — because that's what dominates their training corpus. Skills work around this by injecting explicit constraints into context that override those defaults: banning specific fonts, forcing a committed aesthetic direction, or rejecting failure modes like generic SaaS card grids before any code is written.
+- Walks through a real identity process: brief, concepts, refinement, final files
+- Ships logo design principles, SVG craft rules and testing tools
+- Includes a reference library of 1,400+ logos so the agent isn't guessing what "good" looks like
+- Outputs production-ready SVGs plus brand guidelines
+- Works with Claude Code, Gemini CLI, Codex CLI, Cursor and GitHub Copilot
 
-### Which design skill should I install first if I only pick one?
+Best for: side projects, early startups and anyone who needs a real brand mark before hiring a designer.
 
-**Playwright / webapp-testing** — it scored 10/10 in the article and the reasoning is simple: the visual feedback loop is the single highest-leverage thing you can give an agent doing design work. Without it, the model is shipping blind and you're doing review by hand. With it, the model opens the app in a real browser, screenshots every page across viewports, compares to reference, and iterates until visuals match — the model effectively grades itself. Nothing else on the list comes close on impact.
+> 💡NB: the reference library is the whole game. Seniors never design a logo without looking at hundreds of others first. This gives the agent that same habit.
+>
+> install: `/plugin marketplace add kaankiziltug/logo-design-skill`, then `/plugin install logo-design@logo-design-skill`.
 
-### What's the difference between frontend-design and Impeccable — should I run both?
+## 9. [Diagram Design](https://github.com/cathrynlavery/diagram-design)
 
-**Frontend-design** (Anthropic) and its Codex twin **frontend-skill** (OpenAI) are the floor — they ban overused fonts, force an explicit aesthetic commitment, and codify failure modes. Useful, but the article calls font bans "a band-aid for a training-data problem, not a design philosophy" and scores it 7/10. **Impeccable** scored 9/10 because it does what those skills don't: separates **brand mode** (marketing, portfolios, editorial) from **product mode** (apps, dashboards, internal tools) — exactly how senior designers actually think. A landing page and an admin tool need opposite things. Run frontend-design as your floor, then layer Impeccable on top for the brand-vs-product split.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/09-image.jpg)
 
-### Which design skills should a senior designer prioritize, and which are overrated?
+Most agent-generated diagrams are placeholder garbage. This one isn't.
 
-The article's senior-lens scoreboard: **install first** — Playwright/webapp-testing (10), Impeccable (9), Accesslint (9), Oczkowski's design process pack (9). These are the ones that change output even when nobody's prompting carefully — feedback loops, brand/product split, accessibility discipline, and requirements-first ordering. **Solid mid-tier** — theme-factory (8), Owl-Listener's collection (8), figma implement-design (8). **Useful but band-aid-shaped** — frontend-design (7), Composio Connect (7), excalidraw (7). The senior take throughout: aesthetic-preset skills compound across a thousand prompts only when they encode discipline (constraints, feedback loops, process). Skills that just decorate output read as band-aids.
+Cathryn Lavery built it because every diagram Claude made looked like a vibe-coded ugly mess. She open-sourced it, and it blew up. On Dec 2 it topped GitHub's daily trending chart with more than 1,600 new stars in a single day.
+
+### What Diagram Design does: Editorial diagrams that match your brand
+
+- Draws diagrams as a single self-contained HTML + SVG file, using your brand's colours
+- Covers dozens of diagram types: flowcharts, architecture, sequences, timelines and more
+- Light, dark and editorial modes, with no shadows and no "Mermaid slop"
+- Imports from [draw.io](http://draw.io/), Mermaid, Excalidraw and PlantUML, and exports to PNG or SVG
+- Works in Claude Code, Codex, Copilot, Cursor, Factory Droid, Qoder and Pi
+
+Best for: architecture docs, pitch decks and blog posts where the diagram needs to survive a review.
+
+> 💡NB: narrow scope, high-quality output. A senior would rather have one skill that produces shareable diagrams than ten that produce pretty Mermaid charts no one reads.
+>
+> install: `npx skills add cathrynlavery/diagram-design`, or in Claude Code: `/plugin marketplace add cathrynlavery/diagram-design`, then `/plugin install diagram-design@diagram-design`.
+
+## 10. [HyperFrames (HeyGen)](https://github.com/heygen-com/hyperframes)
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/10-image.jpg)
+
+Design doesn't stop at static visuals either. HyperFrames is a set of about 22 skills that teach your agent to write HTML, CSS and JS compositions, then render them to MP4. It's at around 98k stars, and the core skill has roughly 1.9M installs.
+
+### What HyperFrames does: Motion graphics, slides and video from code
+
+- Turns HTML/CSS/JS compositions into rendered MP4 video
+- Covers motion design, captions, transitions, slideshows and pitch decks
+- Includes a Figma import skill that brings your brand tokens and components into video
+- Lints and previews before rendering, so you're not waiting on broken exports
+
+Best for: launch videos, product demos, social clips and decks that need to match your brand.
+
+> 💡NB: if you never touch video, skip it. If you make demos or launch content, it is probably the most fun skill on this list.
+>
+> install: `npx skills add heygen-com/hyperframes` (choose the core skills), or `claude plugin marketplace add heygen-com/hyperframes`, then `claude plugin install hyperframes@hyperframes`.
+
+## Connect your design tools with Composio
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-design-skills/11-image.jpg)
+
+Every skill above helps your agent design better. None of them help it reach where your design work actually lives.
+
+The spec is in Notion, the source of truth is in Figma, the tickets are in Linear, and the review happens in Slack. [Composio](https://composio.dev/) connects Claude Code, Codex and Cursor to 2,000+ apps, so the agent can work across all of them in one session instead of you copy-pasting between tabs.
+
+What that looks like in practice:
+
+- Pull Figma assets and design specs straight into the agent's context
+- Sync design tokens across Linear, Notion and your repo without manual copy-paste
+- Post review screenshots and progress updates to Slack automatically
+- Let Composio handle auth for every app, while its Firewall blocks instructions hidden in tool results before your agent reads them
+
+It pairs well with pretty much every skill on this list. Install Impeccable or Taste Skill for the craft, and let Composio do the stitching between tools.
+
+> ℹ️ Install: set it up in one command with the [Composio CLI](https://composio.dev/cli), or follow the [Claude Code plugin guide](https://docs.composio.dev/docs/claude-code-plugin).
+
+## What changed since the May version
+
+- Google Stitch skills and Logo Design are new additions.
+- OpenAI's frontend-skill is gone. OpenAI took it down in April and stopped maintaining its whole skills repo in June.
+- We swapped the old Figma implement design skill for Figma's own skills. The old one lived in OpenAI's repo, and Figma's version now goes both ways: it can turn your designs into code, and it can also design straight in Figma.
+- Playwright is out and Taste Skill is in. Playwright is still great, but it's a testing tool, not a design skill. Taste Skill also checks its own work in a real browser now, so you get most of that benefit anyway.
+- The Owl-Listener and Julian Oczkowski packs made way for Anthropic's Design plugin. It does a similar job, but it's official and it's one install instead of two.
+- theme-factory is gone. It was basically a copy of an Anthropic skill that very few people used. Canvas Design takes its place and adds something the list was missing: posters and graphics.
+- The Excalidraw skill made way for Diagram Design. They do the same thing, but Diagram Design is the one people actually got excited about this year.
+- AccessLint is out. The Design plugin already runs accessibility checks, so we used that spot for HyperFrames and video.
+- Logo Design is new, for anyone who needs a logo or a basic brand kit.
+
+## Frequently asked questions
+
+### What is the best frontend skill for Claude?
+
+Anthropic's frontend-design is still the best starting point. It is free, has around 1.2M installs, and bans the fonts and layouts that make generated pages look identical. Add Impeccable for critique and polish, and Taste Skill when you are building a new marketing page from scratch.
+
+### Are there design skills beyond web UI?
+
+Figma and Google Stitch both have official skills for working inside their design tools. Figma's official skills let the agent design directly on the canvas, Canvas Design makes posters and social graphics, Logo Design handles brand marks, Diagram Design draws on-brand diagrams and HyperFrames renders video and slides.
+
+### How do you add a design skill in Claude Code?
+
+Run `/plugin install frontend-design@claude-plugins-official` in Claude Code, or `npx skills add anthropics/skills --skill frontend-design` in any agent, then start a new session. For community skills, use `npx skills add owner/repo` or add a marketplace with `/plugin marketplace add owner/repo`. Confirm it worked by asking the agent which skills it has in context.
+
+### Can Claude design directly in Figma?
+
+Yes. Figma's official plugin gives Claude Code, Codex and other MCP clients a use_figma tool, so the agent can create designs with your existing components and even build a design system library from your codebase. Writing to the canvas needs a paid or Education Figma plan.
+
+### Is there a Claude design skill?
+
+There are several. Anthropic ships frontend-design and Canvas Design officially, plus a Design plugin for critique, UX copy and handoff. Claude Code also has a built-in `/design` command for exploring visual directions before code. Community favourites include Impeccable, Taste Skill, Diagram Design and HyperFrames.
+
+## End Note
+
+Taste comes from humans. I use many design skills, and they still never figure out my unique taste. Even the makers of the most popular skills here say it themselves: skills enforce rules, they don't create taste. That's fine, and you shouldn't expect them to. Skills help you streamline what you already know, and that's honestly a 2x productivity boost.
+
+The other thing skills don't fix is where your work lives. If you want Claude Code and Codex to reach Figma, Linear, Notion and GitHub in the same session, [Composio](https://composio.dev/) connects all of them through one integration, so the agent can pull a spec and push a screenshot without you moving between tabs.
+
+If we missed a skill the community loves, let us know. ✌️

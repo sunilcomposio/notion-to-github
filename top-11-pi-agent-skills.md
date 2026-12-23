@@ -1,629 +1,490 @@
-# Top 11 Pi Agent Skills Every Developer Must Use
-
-A few days ago, I did a full post on the [top 10 Pi Agent extensions](https://composio.dev/content/top-pi-extensions), so this is the follow-up to that one.
-
-Just like pretty much every other coding agent now, Pi supports **skills**. But skills and extensions do very different jobs.
-
-An extension can give Pi a new tool, a slash command, a custom UI, or something like MCP support. A skill is mostly instructions stored in the [`SKILL.md`](http://skills.md/) file which is sort of universal across coding agents.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_1.png)
-
-**Skills teach the agent. Extensions extend the agent.**
-
-And just like extensions, there are tons of skills that you can use for your workflow.
-
-> ⚠️ **NOTE**
-
-This list is strictly about Pi **skills** or skills in general. A few packages here include a tiny bootstrap extension as well, but the skill content is still clearly the main focus.
-
-Most of these are my personal favorites and genuinely some of the best skills I use with Pi Agent. They’re not just random picks. I found most of them through Reddit, tried them myself, and they turned out to be really, really good.
-
-Let's get into it.
-
-## TLDR
-
-If you just want the list, here you go.
-
-- **superpowers** gives the agent a complete development methodology covering planning, TDD, debugging, reviews, and execution.
-- **impeccable** gives Pi a proper frontend design workflow with commands for everything.
-- **Anthropic Agent Skills** is the official skills repo with useful picks like `mcp-builder`, `webapp-testing`, and `skill-creator`.
-- **mattpocock/skills** includes developer-focused skills like Grill Me and TDD for challenging assumptions and building test-first.
-- **ponytail** pushes the agent toward smaller diffs and simpler implementations instead of generating unnecessary code.
-- **addyosmani/agent-skills** gives you 24 engineering skills covering pretty much the entire software development lifecycle.
-- **caveman** cuts down verbose agent responses while keeping code and technical details intact.
-- **graphify** turns your codebase into a knowledge graph so the agent can understand it without constantly rereading files.
-- **vercel-labs/agent-skills** gives agents React best practices and web design guidelines straight from Vercel.
-- **trailofbits/skills** adds security auditing workflows from the actual Trail of Bits security team.
-- **remotion-dev/skills** teaches the agent how to build programmatic videos with React and Remotion.
-
-One thing before you start installing stuff.
-
-You definitely do not need all of these. Pick the general-purpose ones that fit how you work, then add the stack-specific stuff when you actually need it.
-
+---
+title: "10 Best Pi Agent Skills Worth Installing in 2027"
+source: https://www.notion.so/composio/10-Best-Pi-Agent-Skills-Worth-Installing-in-2027-43ff261a6dfe80829185d5ab3ae45024
+notion_page_id: 43ff261a-6dfe-8082-9185-d5ab3ae45024
+last_synced: 2026-12-23T09:43:27Z
 ---
 
-## How Pi Agent Skills Work
+Ask Pi to add a date picker to a report and you might get a working calendar, a new dependency and a few hundred lines of code. But what if your app already has a date picker on the billing page?
 
-Pi follows the Agent Skills format used across other coding agents. A skill is basically a folder containing a `SKILL.md` file with its name, description, and instructions.
+I’d want Pi to find that component before it starts writing code. I’d also want it to find out whether the report uses my time zone or the customer’s, and to test what happens when I select the last day of the month.
 
-Pi does not put every installed skill into your context window either.
+Three skills on this list help with that one feature. Ponytail asks Pi to look for code it can reuse, Grill Me helps you settle the requirements, and agent-browser lets Pi check the result in a browser.
 
-At startup, it only gives the model the name and description of each skill, then loads the full instructions when the skill is actually relevant.
+In my [guide to Pi Agent extensions](https://composio.dev/content/top-pi-extensions), I covered tools that give Pi access to external apps, web search, code diagnostics and more. Skills take care of a different part of the workflow. They influence how Pi approaches a task with the tools it already has.
 
-You can also invoke one manually with
+For this update, I revisited my original list of 11 skills and narrowed it down to ten. I’ve also added a few newer recommendations, including agent-browser, pi-gauntlet and last30days, and moved some of the broader skill collections to the end.
 
-```bash
-/skill:<skill-name>
+For each skill, I’ve included what it does, how to install it in Pi, a prompt you can try and where I think it makes sense to use it.
+
+## TL;DR
+
+| # | Pi skill | When I’d use it |
+| --- | --- | --- |
+| 1 | [Superpowers](https://github.com/obra/superpowers) | Reproduce a bug, plan a fix and write a regression test |
+| 2 | [Ponytail](https://pi.dev/packages/@dietrichgebert/ponytail) | Reuse existing code and keep a change small |
+| 3 | [agent-browser](https://github.com/vercel-labs/agent-browser) | Test a user flow in a real browser |
+| 4 | [pi-gauntlet](https://pi.dev/packages/pi-gauntlet) | Require reviews and checks before a task moves to the next stage |
+| 5 | [Impeccable](https://github.com/pbakaus/impeccable) | Review a page’s layout, accessibility and interaction design |
+| 6 | [Matt Pocock’s Grill Me](https://github.com/mattpocock/skills) | Resolve open questions before writing code |
+| 7 | [Graphify](https://github.com/Graphify-Labs/graphify) | Trace dependencies in an unfamiliar repository |
+| 8 | [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Organise a security review and document the evidence |
+| 9 | [last30days](https://github.com/mvanhorn/last30days-skill) | Check what developers have reported about a recent release |
+| 10 | [Caveman](https://github.com/JuliusBrussee/caveman) | Get shorter replies during routine coding tasks |
+
+My recommendation for most developers would be to start with Superpowers and Ponytail. Add agent-browser if you regularly work on web applications. If your team requires formal reviews between development stages, consider replacing Superpowers with pi-gauntlet.
+
+## How Pi Agent skills work
+
+A [Pi Agent skill](https://docs.pi.dev/latest/skills) is a reusable set of instructions that teaches Pi how to perform a specific task. Each skill contains a `SKILL.md` file and can include supporting scripts, examples and reference material.
+
+[Pi shows the model a short description](https://docs.pi.dev/latest/skills) of each available skill and loads the detailed instructions when it needs them. If you want Pi to use a particular skill, you can call it directly. For example, after you install Superpowers, type this in Pi.
+
+```text
+/skill:systematic-debugging Find out why the date filter fails on the last day of the month.
 ```
 
-Global Pi skills can live in
+## What’s the difference between Pi Agent skills and extensions?
 
-```bash
-~/.pi/agent/skills/
-```
+|  | Pi skills | Pi extensions |
+| --- | --- | --- |
+| Purpose | Guide how Pi performs a task | Add capabilities to Pi |
+| Format | Markdown instructions and supporting files | TypeScript modules |
+| Examples | Code reviews, debugging and design guidelines | External integrations, custom tools and UI components |
+| Activation | Automatically or through `/skill:name` | Through registered commands, tools and events |
 
-Project-specific ones can live in
+> For example, an extension can give Pi access to GitHub, while a skill can tell it how to review a pull request, which issues to prioritise and how to present its findings.
+>
+> Some packages, including Superpowers and Ponytail, combine both.
 
-```bash
-.pi/skills/
-```
+## How to install a skill in Pi
 
-Pi also works good with shared agent directories such as `~/.agents/skills/` and `.agents/skills/`, which makes it easier to reuse skills across other coding agents as well.
+For packages that support Pi directly, use `pi install`. For individual skills in a larger collection, you can use the [Skills CLI](https://github.com/vercel-labs/skills). In the examples below, `-a pi` selects Pi and `-g` makes the skill available across your projects. Omit `-g` to keep it in the current project.
 
-Most packaged skills can simply be installed with
+If you install a skill manually, put its folder in one of these locations.
 
-```bash
-pi install npm:<package-name>
-```
+| Where you want to use it | Directory |
+| --- | --- |
+| All your Pi projects | `~/.pi/agent/skills/` |
+| The current Pi project | `.pi/skills/` |
+| Across compatible agents | `~/.agents/skills/` or `.agents/skills/` |
 
-Or from GitHub with
+Run installation commands in your terminal and slash commands inside Pi. After you add a skill, run `/reload` or restart Pi. Type `/skill:` to check which skills Pi can find.
 
-```bash
-pi install git:github.com/<user>/<repo>
-```
+Read the instructions and any scripts before you install them. A skill can ask Pi to run commands, and a [Pi package](https://docs.pi.dev/latest/packages) can include code that runs when Pi loads it.
 
-Enough setup. Here are the ones worth checking out.
+## 1. [Superpowers](https://github.com/obra/superpowers)
 
----
+> ℹ️ Gives Pi dedicated skills for planning, debugging, test-driven development, implementation and code reviews.
 
-## 1. superpowers
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/01-image.png)
 
-> ℹ️ A complete SDE workflow covering planning, TDD, debugging, reviews, and execution.
+When a test fails only on the last day of the month, there are several places you could start. The browser might send the wrong date, the API might convert it to UTC, or the database query might exclude records after midnight.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_2.png)
+[Superpowers](https://github.com/obra/superpowers) gives Pi separate skills for investigating the cause, planning a change, writing tests and reviewing the result. I’d start with `systematic-debugging` and ask Pi to follow one example through the app before it suggests a fix.
 
-`superpowers` is probably the biggest name in the agent skills ecosystem right now. Created by Jesse Vincent, it turns common software engineering practices into actual workflows the agent can follow.
+> What I like about [Superpowers](https://github.com/obra/superpowers) is that you can use individual parts of the development process depending on the task.
+>
+> Here are a few skills worth getting familiar with.
 
-Instead of simply telling Pi to "plan first", it gives it dedicated skills for brainstorming, implementation planning, Git worktrees, TDD, systematic debugging, code review, and properly finishing work.
+| Skill | When to use it |
+| --- | --- |
+| `brainstorming` | Explore different approaches before implementation |
+| `writing-plans` | Break a feature into smaller tasks |
+| `systematic-debugging` | Investigate the root cause of a bug |
+| `test-driven-development` | Write tests before implementing a change |
+| `verification-before-completion` | Check whether the implementation actually works |
 
-### What it does
+### How to install Superpowers in Pi
 
-- Makes the agent understand the problem before coding
-- Creates concrete implementation plans
-- Adds TDD and systematic debugging workflows
-- Supports isolated work through Git worktrees
-- Adds code review and branch completion workflows
-
-It has around **217K stars**, which makes it the biggest methodology-style repo on this list.
-
-> 💡 If you want one opinionated skill pack to shape how your agent approaches software development, this is probably the first one to look at.
-
-### Install
-
-Superpowers has native Pi support, so installation is just one command.
-
-```bash
+```text
 pi install git:github.com/obra/superpowers
 ```
 
-It also includes a small bootstrap extension that keeps the Superpowers workflow available after session startup and compaction.
+The package includes a small extension that reminds Pi how to use the skills, even after Pi summarises a long conversation.
 
-**Resources**
+Ponytail is particularly useful when you’re working with an established codebase that already has its own utilities, components and conventions.
 
-- GitHub [obra/superpowers](https://github.com/obra/superpowers)
-- Author [blog.fsck.com](https://blog.fsck.com/)
+For example, if you ask Pi to validate an email address, it might introduce a new dependency or write a custom validation function. With Ponytail, Pi is encouraged to check whether the project already has a suitable validator before introducing another one.
 
----
+**Try this prompt**
 
-## 2. Impeccable
+> /skill:systematic-debugging The March report leaves out orders from March 31 after 6 pm. Trace one missing order from the date picker to the database query. Show me where the date changes and write a failing test before editing the implementation.
 
-> ℹ️ Gives Pi an actual frontend design system instead of a prompt telling it to make things look better.
+A useful result here is a test that fails for the missing order and passes for an order just inside the date range. You can run it again after the fix.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_3.png)
+## 2. [Ponytail](https://github.com/DietrichGebert/ponytail)
 
-`impeccable` is probably one of the best skills here if you use Pi for frontend work.
+> ℹ️ Makes Pi reuse existing code and write only what a task needs, without dropping validation, error handling, or security.
 
-Most coding agents can build a working UI now. The problem is that they often fall back to the same fonts, the same cards, the same gradients (you know how AI sites have that specific gradient-heavy look), and the same layouts. Impeccable is basically built to fight that.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/02-image.png)
 
-Instead of simply telling Pi to "make it look better", it gives the agent a proper design vocabulary with 23 commands for things like `critique`, `audit`, `polish`, `layout`, `typeset`, `bolder`, `quieter`, `animate`, and more.
+Before Pi adds a date picker, I’d like it to check how the billing page handles date ranges. If that component already supports keyboard controls, date formatting and validation, I’d prefer to reuse it.
 
-### What it does
+[Ponytail](https://pi.dev/packages/@dietrichgebert/ponytail) asks Pi to check what the project already supports and choose the simplest change that meets the requirements. It also tells Pi to preserve checks such as input validation, error handling and accessibility.
 
-- Gives Pi structured frontend design guidance
-- Adds commands for polish, layout, typography, and motion
-- Helps catch generic AI looking design patterns
-- Improves existing UI
-- Has a dedicated Pi version
+### How to install Ponytail in Pi
 
-The repo is sitting around **60K stars**.
-
-This one feels less like a single prompt and more like giving the agent a proper design brain.
-
-> 💡 I really like this one right after superpowers. Superpowers changes how the agent approaches logic. Impeccable changes how the frontend it ships actually looks.
-
-### Install
-
-Impeccable has its own installer and supports Pi directly.
-
-```bash
-npx impeccable install
-```
-
-Then start the skill in Pi with
-
-```bash
-/skill:impeccable init
-```
-
-After that you can use the individual workflows when you need them.
-
-```bash
-/skill:impeccable audit
-/skill:impeccable polish
-/skill:impeccable bolder
-```
-
-**Resources**
-
-- GitHub [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
-- Website [impeccable.style](https://impeccable.style/)
-
----
-
-## 3. Anthropic Agent Skills
-
-> ℹ️ Official skills for MCP development, web app testing, frontend work, skill creation, and more.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_4.png)
-
-Anthropic maintains the official public Agent Skills repository, and there are some really useful developer skills inside it.
-
-`mcp-builder` helps with building MCP servers, `webapp-testing` gives the agent a proper web testing workflow, and `skill-creator` teaches the agent how to create new skills. There are also skills for frontend work, the Claude API, and other common workflows.
-
-### What it does
-
-- Adds MCP server development guidance
-- Adds web app testing workflows
-- Helps create new agent skills
-- Includes frontend development guidance
-- Comes directly from Anthropic
-
-The repository has around **170K stars**.
-
-> 💡 You do not need the whole repo either. Just install the individual skills that are actually useful to you.
-
-### Install
-
-The easiest way to install Anthropic's skills for Pi is with the open skills installer.
-
-```bash
-npx skills add anthropics/skills -a pi -g
-```
-
-That lets you choose which skills you want.
-
-If you only want something like `mcp-builder`, you can install it directly.
-
-```bash
-npx skills add anthropics/skills --skill mcp-builder -a pi -g
-```
-
-**Resources**
-
-- GitHub [anthropics/skills](https://github.com/anthropics/skills)
-- Agent Skills standard [agentskills.io](https://agentskills.io/)
-
----
-
-## 4. mattpocock/skills
-
-> ℹ️ Developer-focused skills for things like TDD from the TypeScript guy.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_5.png)
-
-Matt Pocock's skills repo has grown ridiculously fast, and the two skills I like the most here are **Grill Me** and **TDD**.
-
-Grill Me makes the agent challenge your thinking instead of immediately agreeing with whatever you say. The TDD skill does what the name suggests and pushes the agent into a proper test-first development workflow.
-
-### What it does
-
-- Adds a proper TDD workflow
-- Makes the agent challenge weak assumptions
-- Encourages better reasoning before implementation
-- Keeps the workflows small and composable
-
-The repo is sitting around **116K stars**, with roughly 101K of those coming in under 90 days.
-
-That is some insane growth.
-
-### Install
-
-Install the repo and select the skills you want for Pi.
-
-```bash
-npx skills@latest add mattpocock/skills -a pi -g
-```
-
-If you only want one specific skill
-
-```bash
-npx skills@latest add mattpocock/skills --skill <skill-name> -a pi -g
-```
-
-**Resources**
-
-- GitHub [mattpocock/skills](https://github.com/mattpocock/skills)
-
----
-
-## 5. ponytail
-
-> ℹ️ Makes the agent look for the smallest valid solution before writing more code.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_6.png)
-
-Before writing anything, it makes the agent check whether the solution already exists, whether the standard library can handle it, whether the platform has a native feature, or whether an existing dependency already solves the problem.
-
-Basically, more code becomes the last option instead of the first.
-
-### What it does
-
-- Pushes the agent toward smaller implementations
-- Reuses existing code before creating abstractions
-- Prefers standard library and native features
-- Avoids unnecessary dependencies
-- Keeps validation, security, and error handling intact
-
-It also has different intensity levels.
-
-```bash
-/ponytail lite
-/ponytail full
-/ponytail ultra
-```
-
-> 💡 The project's own benchmark reported 54 percent fewer lines of code, 22 percent fewer tokens, 20 percent lower cost, and 27 percent less time.
-
-It has around **100K stars**, and this is one of the skills here with proper Pi packaging.
-
-### Install
-
-```bash
+```text
 pi install npm:@dietrichgebert/ponytail
 ```
 
-Or
+The package adds a `/ponytail` command. Start with `/ponytail lite`, try `full` or `ultra` for stronger guidance, and use `/ponytail off` to turn it off.
 
-```bash
-pi install git:github.com/DietrichGebert/ponytail
+**Try this prompt**
+
+> Add a date range filter to the reports page. Check the billing page and shared components first. Reuse the existing date picker if it supports the report’s time zone. Explain any new dependency before adding it.
+
+My suggestion is to start with `lite` and see how it affects your usual workflow. More aggressive simplification can make a change harder to understand, especially when the underlying business logic is already complex.
+
+## 3. [agent-browser](https://github.com/vercel-labs/agent-browser)
+
+> ℹ️ Lets Pi open pages, click, fill forms, and take screenshots in a real browser to test user flows.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/03-image.png)
+
+Your unit tests can pass even when a calendar opens behind a dialog or the Apply button disappears on a small screen. [agent-browser](https://github.com/vercel-labs/agent-browser) lets Pi open the page, interact with controls, read the result and take screenshots.
+
+### How to install agent-browser in Pi
+
+You need the command-line tool, a browser and the skill. Run these commands in order.
+
+```text
+npm install -g agent-browser
+agent-browser install
+npx skills add vercel-labs/agent-browser --skill agent-browser -a pi -g
 ```
 
-**Resources**
+The second command downloads Chrome for Testing. The skill tells Pi how to read the instructions that ship with your installed CLI.
 
-- GitHub [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-- Package [pi.dev ponytail](https://pi.dev/packages/@dietrichgebert/ponytail)
-- Website [ponytail.dev](https://ponytail.dev/)
+> You can also use [agent-browser](https://github.com/vercel-labs/agent-browser) directly from your terminal. For example, these commands open a page, inspect its interactive elements and capture a screenshot.
 
----
-
-## 6. addyosmani/agent-skills
-
-> ℹ️ Twenty-four engineering skills covering pretty much the whole software development lifecycle.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_7.png)
-
-This one comes from Addy Osmani and gives you **24 standalone engineering skills** covering planning, specs, implementation, testing, debugging, code review, security, Git, performance, architecture, observability, APIs, databases, and more.
-
-The nice part is that you can use individual skills instead.
-
-### What it does
-
-- Covers planning and implementation
-- Adds testing and debugging workflows
-- Includes review and security skills
-- Covers performance, architecture, and observability
-- Lets you install only the skills you need
-
-The repo has around 8**7K stars**.
-
-If something like superpowers feels too opinionated, I really like this approach. Just pick the workflows you need and leave the rest.
-
-### Install
-
-Install the collection for Pi with
-
-```bash
-npx skills add addyosmani/agent-skills -a pi -g
+```text
+agent-browser open http://localhost:3000
+agent-browser snapshot -i
+agent-browser screenshot homepage.png
+agent-browser close
 ```
 
-You can also browse the available skills before installing anything.
+> This is particularly useful when you want to reproduce something Pi discovered during a browser session.
 
-```bash
-npx skills add addyosmani/agent-skills --list
+**Try this prompt**
+
+> /skill:agent-browser Open the local reports page at [http://localhost:3000/reports](http://localhost:3000/reports). Select March 1 to March 31, apply the filter and reload the page. Check whether both dates stay selected. Repeat at a mobile screen width and save a screenshot if anything changes.
+
+Use a local or staging account with sample data. If the test catches a bug you want to check on every release, ask Pi to add that case to your automated test suite.
+
+## 4. [pi-gauntlet](https://github.com/jjuraszek/pi-gauntlet)
+
+> ℹ️ A gated Pi workflow that moves each task through brainstorm, plan, implement, verify, and ship, with reviews between stages.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/04-image.png)
+
+**Choose pi-gauntlet instead of Superpowers if you want Pi to enforce the checks between stages.** Both cover planning, implementation and verification, so I’d install only one.
+
+[pi-gauntlet](https://pi.dev/packages/pi-gauntlet) tracks the current stage of a task and checks whether Pi has completed the required work before it continues. It uses [pi-cohort](https://pi.dev/packages/pi-cohort) to delegate work to other agents, including reviewers.
+
+### Superpowers vs. pi-gauntlet
+
+|  | Superpowers | pi-gauntlet |
+| --- | --- | --- |
+| Approach | Individual development skills and workflows | Enforced stages with review gates |
+| Flexibility | Higher | More structured |
+| Additional dependencies | Superpowers package | pi-cohort and pi-gauntlet |
+| Best suited for | Individual developers and general development | Changes requiring formal verification and reviews |
+
+### How to install pi-gauntlet in Pi
+
+```text
+pi install npm:pi-cohort
+pi install npm:pi-gauntlet
 ```
 
-Or install one directly.
+Start a workflow with `/skill:gauntlet`. You choose when to use it, so you can still ask Pi a quick question without starting a full review.
 
-```bash
-npx skills add addyosmani/agent-skills --skill test-driven-development -a pi -g
+**Try this prompt**
+
+> /skill:gauntlet We’re migrating our application from password-based authentication to passwordless email login. Identify the affected modules, document the migration requirements, review the implementation plan with me and include tests for expired links, existing accounts and failed login attempts.
+
+I’d use this for a change that affects several teams. For a typo or a small style fix, I’d skip the extra reviews and model calls.
+
+## 5. [Impeccable](https://github.com/pbakaus/impeccable)
+
+> ℹ️ Design commands that help Pi critique, audit, and polish layouts, typography, accessibility, and interaction states.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/05-image.png)
+
+One of the most common problems with AI-generated interfaces is that they start looking remarkably similar. You get the same rounded cards, oversized headings, gradients and predictable layouts across completely different applications.
+
+[Impeccable](https://github.com/pbakaus/impeccable) gives Pi a more specific design vocabulary to work with. You can ask it to critique an existing interface, improve its typography, simplify a layout or review its accessibility.
+
+[Impeccable](https://github.com/pbakaus/impeccable) gives Pi design guidance and commands for reviewing layouts, typography, accessibility and interaction states.
+
+### How to install Impeccable in Pi
+
+```text
+npx impeccable install
 ```
 
-**Resources**
+Select Pi when prompted. Alternatively, you can install it directly for your current Pi project.
 
-- GitHub [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
-
----
-
-## 7. caveman
-
-> ℹ️ Makes your agent say the same useful stuff with way fewer tokens.
-
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_8.png)
-
-This one is mostly about stopping coding agents from talking so damn much.
-
-`caveman` strips out filler, pleasantries, hedging, and unnecessary wording while keeping the actual technical information intact. Code blocks, commands, URLs, paths, and error messages are meant to stay untouched.
-
-The project claims around **65 percent token reduction** across its benchmarks.
-
-### What it does
-
-- Compresses verbose agent responses
-- Keeps technical information intact
-- Leaves code blocks untouched
-- Supports different compression levels
-- Reduces unnecessary output tokens
-
-It has around **68K stars**.
-
-You also get different modes.
-
-```bash
-/caveman lite
-/caveman
-/caveman ultra
+```text
+npx impeccable install --providers=pi --project
 ```
 
-> 💡 If you constantly tell your coding agent to "be concise", you can probably stop doing that after installing this.
+Open your project and run `/skill:impeccable init`. It checks the project, asks about the people who use it and writes the product context to `PRODUCT.md`.
 
-### Install
+**Try this prompt**
 
-Install Caveman directly for Pi with
+> /skill:impeccable critique Review our onboarding page from the perspective of a first-time user. Identify unnecessary steps, competing calls to action and accessibility issues. Explain which changes would have the biggest impact and wait for my approval before editing.
 
-```bash
-npx skills add JuliusBrussee/caveman -a pi -g
+I’d use Impeccable to decide what to change and agent-browser to check that the new controls work on desktop and mobile.
+
+## 6. [Matt Pocock’s Grill Me](https://github.com/mattpocock/skills)
+
+> ℹ️ Asks follow-up questions about your idea, uncovers missing requirements and helps you make implementation decisions before writing code.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/06-image.png)
+
+If a user selects “Last month” and shares the link with a colleague, should the colleague see the same dates? What if they open the link a month later?
+
+Those answers determine whether you store a fixed date range or a relative filter in the URL. [Matt Pocock’s Grill Me](https://github.com/mattpocock/skills) asks you questions about a proposal and follows up when one decision affects another.
+
+### How to install Grill Me in Pi
+
+The current [Grill Me skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) passes the interview to a companion skill called [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md). Install both so you can call the interview directly in Pi.
+
+```text
+npx skills add mattpocock/skills --skill grill-me grilling -a pi -g
 ```
 
-Then activate it with
+**Try this prompt**
 
-```bash
-/caveman
-```
+> /skill:grilling I want users to share filtered reports by copying the URL. Ask me one question at a time about dates, permissions and saved filters. After we agree on the behaviour, write acceptance criteria with examples.
 
-Caveman also has its own multi-agent installer if you want it installed across everything on your machine.
+For example, if you’re building a bookmarking feature, the conversation might look something like this.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/install.sh | bash
-```
+**Pi:** Should bookmarks be private or shared across a workspace?
 
-**Resources**
+**You:** Private by default, with an option to share.
 
-- GitHub [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+**Pi:** If someone shares a bookmark and later loses access to the original resource, should the bookmark remain accessible to the recipient?
 
----
+These are the kinds of decisions that are easy to overlook when you go straight from an idea to implementation.
 
-## 8. graphify
+I’d use Grill Me while the feature is still a proposal. Once you know what to build, give the answers to Superpowers or pi-gauntlet so you don’t have to repeat the discussion.
 
-> ℹ️ Turns your codebase into a knowledge graph so the agent does not have to keep rereading everything.
+## 7. [Graphify](https://github.com/Graphify-Labs/graphify)
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_9.png)
+> ℹ️ Turns your code, docs, and other project files into a knowledge graph that Pi can query to trace dependencies.
 
-Most coding agents understand a repository by searching files, reading them, and then repeating the same thing whenever they need context again.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/07-image.png)
 
-`graphify` turns your codebase, docs, schemas, configs, and other project information into a queryable knowledge graph instead. The agent can then ask questions about relationships and architecture without pulling the same raw code into context over and over.
+> Imagine joining a team that maintains a five-year-old monorepo. Your first task is to change how refunds work, but the payment logic is spread across API handlers, background jobs, database models and webhook consumers.
+>
+> You could spend the next few hours following imports and searching for function names, or you could use [Graphify](https://github.com/Graphify-Labs/graphify) to build a knowledge graph of the repository and explore how those components relate to each other.
 
-The project claims up to **71.5x fewer tokens per query** for some graph-based queries.
+[Graphify](https://github.com/Graphify-Labs/graphify) maps relationships between files, functions and other project material. You can explore the result in a browser or ask Pi to query it. Graphify uses code parsers to extract relationships from source files and can use a model to interpret other material, including documentation.
 
-### What it does
+### How to install Graphify in Pi
 
-- Turns a codebase into a knowledge graph
-- Maps relationships across the repository
-- Reduces repeated file reading
-- Helps with architecture and dependency questions
-- Works particularly well with larger codebases
+The [Python package](https://pypi.org/project/graphifyy/) uses the name `graphifyy`, with two y’s. The command uses one. You’ll need `uv` and a supported Python version.
 
-It has around **59K stars**.
-
-> 💡 This one gets way more interesting once your repo becomes large enough that the agent spends half its time searching around for context.
-
-### Install
-
-Graphify has its own CLI, so first install that.
-
-```bash
+```text
 uv tool install graphifyy
-```
-
-Then install its skill specifically for Pi.
-
-```bash
 graphify install --platform pi
 ```
 
-If you only want it for the current project
+Open Pi in the repository and start with a directory you know. That makes it easier to check whether the graph captures the relationships you expect.
 
-```bash
-graphify install --platform pi --project
+**Try this prompt**
+
+> /skill:graphify Map the payment module and trace what happens when a customer requests a refund. Identify the API endpoints, background jobs, database updates and webhook handlers involved. Link each step to its source file and flag any relationships you cannot confirm.
+
+For a small project, I’d start with a code search. Graphify becomes more useful when you keep asking questions about the same set of dependencies. Refresh the graph after major changes and check important findings against the current source.
+
+## 8. [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill)
+
+> ℹ️ Breaks a security review into stages that set the scope, delegate to reviewers, verify findings, and record the evidence.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/08-image.png)
+
+A useful security report should tell you which part of the application needs attention, what evidence supports each finding and what the reviewer couldn’t confirm.
+
+[Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) breaks a review into stages. It records the scope, assigns work to reviewers and asks them to verify findings before preparing the report.
+
+### How to install Cloudflare Security Audit in Pi
+
+Cloudflare recommends copying the skill directory so that a later update to the source repository won’t change the instructions during a review. For a fresh installation on standard Pi, run these commands from a directory where you keep tools. If you already have a security-audit folder, check its contents before copying files into it.
+
+**Before you install it:** This is one of the more involved skills on this list. Cloudflare has documented a successful run with Oh My Pi and OpenCode reviewers. If you use standard Pi, you’ll need to configure and verify agent delegation before attempting a complete review.
+
+```text
+git clone https://github.com/cloudflare/security-audit-skill.git
+mkdir -p ~/.pi/agent/skills
+cp -RL security-audit-skill/skills/security-audit ~/.pi/agent/skills/
 ```
 
-Then you can start using Graphify from the agent.
+Run `/reload` and check that Pi lists `/skill:security-audit`.
 
-**Resources**
+**What you need for a full review**
 
-- GitHub [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
+Cloudflare requires Git, Node.js 18 or later and an agent setup that can delegate work. Its [published compatibility results](https://github.com/cloudflare/security-audit-skill#install) describe a run with Oh My Pi and OpenCode reviewers. Standard Pi can load the skill, but you still need to configure and verify how it starts reviewers.
 
----
+For a team review, I’d start by agreeing on what the report should cover.
 
-## 9. vercel-labs/agent-skills
+> Summarise the scope of our upcoming review from the project’s security policy. List the owners, the evidence we need to collect and the checks that require human sign-off. Flag missing information and stop before running the review.
 
-> ℹ️ React best practices and web design guidelines straight from Vercel.
+I’d recommend this skill for teams that already have a defined security review process and want help organising the work and documenting the findings. Every reported issue still needs human verification.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_10.png)
+## 9. [last30days](https://github.com/mvanhorn/last30days-skill)
 
-If you build React or frontend apps, this one is pretty easy to recommend.
+> ℹ️ Researches the last 30 days of Reddit, Hacker News, YouTube, X, and the web, and writes a grounded summary with links.
 
-Vercel's agent skills include **React Best Practices** and **Web Design Guidelines**, giving the agent actual frontend rules to follow instead of depending entirely on whatever patterns the base model remembers.
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/09-image.png)
 
-### What it does
+Whenever a new framework, coding agent or AI model comes out, I’m usually more interested in what people have experienced after a couple of weeks of using it. Release announcements rarely tell you about the obscure compatibility issues, unexpected costs or workarounds people discover once they start using a product.
 
-- Adds React and Next.js best practices
-- Gives the agent web design guidelines
-- Improves frontend implementation choices
-- Helps review accessibility and UX
-- Adds performance-focused React guidance
+That’s where [last30days](https://github.com/mvanhorn/last30days-skill) comes in.
 
-The repo has around **27.5K stars**.
+[last30days](https://github.com/mvanhorn/last30days-skill) collects recent discussions and search results. Depending on your setup, it can draw from Reddit, Hacker News, YouTube, X and the web. I’d use it to find reports worth checking against the project’s issue tracker.
 
-> 💡 Framework and vendor skills are probably the easiest ones to choose. If you use the stack, install them. If you do not, skip them.
+### How to install last30days in Pi
 
-### Install
-
-Install the Vercel skill collection for Pi with
-
-```bash
-npx skills add vercel-labs/agent-skills -a pi -g
+```text
+npx skills add mvanhorn/last30days-skill --skill last30days -a pi -g
 ```
 
-If you only want the React skill
+The current [research engine](https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md) requires Python 3.12 or later. Run `/skill:last30days doctor` to see which sources your setup can reach. Some sources require a login or provider credentials.
 
-```bash
-npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a pi -g
+**Try this prompt**
+
+> /skill:last30days What problems have developers reported with the latest stable Next.js release on Vercel? Group reports by version, link to the original discussions and separate confirmed issues from individual reports. Include any fixes the maintainers have released.
+
+Check the dates on the replies. If a patch has already fixed the bug, you may only need to change the version you plan to install.
+
+## 10. [Caveman](https://github.com/JuliusBrussee/caveman)
+
+> ℹ️ Cuts Pi's replies down to the essentials and keeps exact code, errors, and technical details.
+
+![](https://raw.githubusercontent.com/sunilcomposio/notion-to-github/main/images/top-11-pi-agent-skills/10-image.png)
+
+After a small change, I usually want three details. Which files changed, which tests passed and what still needs attention?
+
+[Caveman](https://github.com/JuliusBrussee/caveman) asks Pi to shorten its replies and keep the technical details. The project also offers a local proxy, but you can install the writing skill on its own.
+
+### What does Caveman actually change?
+
+Here's an illustrative example of how the same response could look with and without Caveman.
+
+**Without Caveman**
+
+> I've successfully updated the authentication middleware to handle expired tokens. I also added three unit tests covering the new behaviour. All 24 tests are passing, and there are no outstanding issues with the implementation.
+
+**With Caveman**
+
+> Fixed expired token handling in `auth.ts`. Added 3 tests. All 24 pass.
+>
+> You can see why this becomes useful during long coding sessions, especially when you’re asking Pi to make several small changes in succession.
+
+### How to install Caveman in Pi
+
+```text
+npx skills add JuliusBrussee/caveman --skill caveman -a pi -g
 ```
 
-Or just the web design guidelines
+**Try this prompt**
 
-```bash
-npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a pi -g
-```
+> /skill:caveman Summarise the current diff in three bullets. Include the files that changed, the tests you ran and any remaining risks. Keep exact error messages.
 
-**Resources**
+Say `normal mode` or `stop caveman` when you want a fuller explanation.
 
-- GitHub [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+Shorter replies can reduce output tokens. The savings depend on how much text the model would normally produce. If most of your context comes from long logs or large API responses, I’d look at [context-mode](https://github.com/mksglu/context-mode) first.
 
----
+## How to connect Pi Agent to external apps with Composio
 
-## 10. trailofbits/skills
+The skills we've covered so far help Pi plan, write, review and test code. But a lot of the context you need to complete a development task lives outside your repository.
 
-> ℹ️ Security auditing skills from an actual security firm.
+Take the date picker example from the beginning of this article.
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_11.png)
+The original bug report might be in Linear, the customer's screenshots in Slack and an earlier attempt to fix the issue in a GitHub pull request. Before Pi can investigate the problem, it needs access to all three.
 
-There are a lot of random security prompts and skills floating around GitHub. This is a little different because it comes from Trail of Bits.
+[Composio](https://composio.dev/) connects coding agents to [2,000+ apps](https://composio.dev/toolkits), including GitHub, Slack, Linear, Notion and Gmail.
 
-The repo includes skills for code auditing, building security context, reviewing GitHub Actions, analyzing C and C++ code, differential reviews, Semgrep rules, smart contracts, insecure defaults, and more.
+Once you've connected the relevant accounts through the [Composio extension for Pi](https://composio.dev/content/top-pi-extensions), you can combine those integrations with the skills we've discussed.
 
-### What it does
+| Task | Composio integration | Pi skill |
+| --- | --- | --- |
+| Investigate a customer-reported bug | Linear, Slack | Superpowers |
+| Understand a feature request | Notion, Linear | Grill Me |
+| Review an existing implementation | GitHub | Ponytail |
+| Verify a frontend fix | GitHub | agent-browser |
+| Document the implementation | Notion | Superpowers |
 
-- Adds structured security auditing workflows
-- Helps identify risky implementation patterns
-- Includes code and differential review skills
-- Covers smart contract security
-- Comes from an actual security engineering team
+**Try this prompt**
 
-The repo has around **5.5K stars**.
+> Find the latest Linear issue about missing orders in monthly reports. Look for related Slack discussions and previous GitHub pull requests. Use systematic debugging to investigate the issue, reproduce it locally and prepare a regression test. Show me your findings before making any changes.
 
-That number is obviously smaller than some of the massive repos above, but for something security-related I care a lot more about who made it than how many stars it has.
+You can find the complete installation instructions in my guide to the [best Pi Agent extensions](https://composio.dev/content/top-pi-extensions).
 
-> ⚠️ Security skills can still miss things. Treat them as another review layer, not a replacement for an actual security audit.
+## Other Pi Agent skills worth exploring
 
-### Install
+A few recommendations from my original list are still worth exploring, especially if you work with a particular framework or want to build your own skills.
 
-There are a lot of skills in this repo, so first see what is available.
+| Skill collection | What it’s useful for |
+| --- | --- |
+| [gstack](https://github.com/garrytan/gstack) | Product planning, engineering reviews and QA |
+| [Addy Osmani’s Agent Skills](https://github.com/addyosmani/agent-skills) | Software engineering practices, testing and development workflows |
+| [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | React and Next.js performance optimisation |
+| [Anthropic Skills](https://github.com/anthropics/skills) | Creating custom skills and working with documents |
+| [Remotion Skills](https://github.com/remotion-dev/skills) | Programmatic video creation with React |
+| [Trail of Bits Skills](https://github.com/trailofbits/skills) | Specialised security review workflows |
 
-```bash
-npx skills add trailofbits/skills --list
-```
+## Which Pi Agent skills should you install first?
 
-Then install the one you want for Pi.
+| What you do most often | Start with | Add when you need it |
+| --- | --- | --- |
+| Fix bugs in an existing app | Superpowers | agent-browser to reproduce UI bugs |
+| Build features from a short brief | Grill Me | Ponytail to reuse existing code |
+| Work on a team with required reviews | pi-gauntlet | Graphify to trace changes across modules |
+| Build websites and dashboards | Impeccable | agent-browser to check the result |
+| Maintain a large repository | Graphify | last30days to research dependency upgrades |
+| Review routine changes | Ponytail | Caveman for shorter summaries |
 
-```bash
-npx skills add trailofbits/skills --skill <skill-name> -a pi -g
-```
+## Frequently asked questions
 
-For example
+**Does Pi Agent support Claude Code skills?**
 
-```bash
-npx skills add trailofbits/skills --skill audit-context-building -a pi -g
-```
+Yes. Pi supports the Agent Skills format, so you can use many skills originally created for Claude Code. Skills that depend on Claude-specific tools, hooks or delegation features may require additional configuration.
 
-**Resources**
+**Where are Pi Agent skills stored?**
 
-- GitHub [trailofbits/skills](https://github.com/trailofbits/skills)
+Pi stores user-level skills in `~/.pi/agent/skills/` and project-level skills in `.pi/skills/`. It also supports shared skill directories such as `~/.agents/skills/` and `.agents/skills/`.
 
----
+**How do I activate a skill in Pi Agent?**
 
-## 11. remotion-dev/skills
+Pi can load a skill automatically when its description matches your request. You can also invoke it manually with `/skill:skill-name`. Run `/reload` after installing a new skill.
 
-> ℹ️ Teaches the agent how to build programmatic videos using React and Remotion.
+**Do Pi Agent skills increase token usage?**
 
-![](https://raw.githubusercontent.com/sunilcomposio/notion-assets/main/assets/top-11-pi-agent-skills/image_12.png)
+Each available skill adds some context through its name and description. Pi loads the full instructions when the skill is needed. More elaborate workflows can increase token consumption by introducing additional planning, reviews and agent calls.
 
-This is probably the most niche one on the list, but it is also a really fun one.
+**Can I create my own Pi Agent skills?**
 
-Remotion lets you create videos programmatically using React. `remotion-dev/skills` gives the agent Remotion-specific best practices for animations, timing, compositions, media, transitions, rendering, and other video workflows.
+Yes. Create a folder containing a `SKILL.md` file with a name, description and instructions. You can also include scripts, examples and reference documents. See the [official Pi skills documentation](https://docs.pi.dev/latest/skills) for the complete format.
 
-### What it does
+**Are Pi Agent skills free?**
 
-- Teaches Remotion development patterns
-- Helps build video compositions with React
-- Adds guidance for animations and transitions
-- Covers media and rendering workflows
-- Makes programmatic video generation much easier
+Many community skills are open source and free to install. You may still incur model usage charges, external API costs or subscription fees for tools that a skill depends on.
 
-The repo has around **3.4K stars**.
+## Wrapping up
 
-If you never touch video, obviously skip it. But if you make demos, product videos, social clips, or automated video pipelines, it is genuinely useful.
+If I were setting up Pi Agent from scratch today, I’d start with Superpowers, Ponytail and agent-browser. Between them, they cover most of what I want from a coding agent when I’m working on a web application.
 
-### Install
+For the date picker we started with, I’d use Grill Me to settle the time zone question, Ponytail to find an existing component and agent-browser to verify that the filter works correctly on the last day of the month.
 
-Install the Remotion skills directly for Pi with
+You probably don't need all ten skills. Pick a task you completed recently and run it again on a separate branch with one of these skills enabled. Compare the changes, the tests and the number of times you had to correct Pi.
 
-```bash
-npx skills add remotion-dev/skills -a pi -g
-```
+That should give you a pretty good idea of which ones are worth keeping.
 
-If you only want them for the current project, remove the `-g`.
-
-```bash
-npx skills add remotion-dev/skills -a pi
-```
-
-**Resources**
-
-- GitHub [remotion-dev/skills](https://github.com/remotion-dev/skills)
-
----
-
-## Wrap Up!
-
-The nice thing with skills is that you can shape Pi around the way you work instead of stuffing everything.
-
-For most developers, **ponytail** plus either **superpowers** or **bigpowers** is already a rock solid starting point. From there, add framework-specific or smaller skills only when you really need them.
-
-And if you want to extend what Pi can actually **do**, check out the previous post on the [top 10 Pi Agent extensions](https://app.notion.com/p/Top-10-Pi-Agent-Skills-Every-Developer-Must-Use-3bef261a6dfe806b9d89e6b8caad39d7?pvs=21).
-
-> ⚠️ One last thing. Skills are still instructions being handed to an agent with access to your machine, and some can include scripts that the agent may execute. Check the source and understand what you are installing.
-
-These are the 11 I would look at first.
-
-Let me know if I missed an obvious one. ✌️
+And if you want to give Pi access to your external apps, development tools and services, check out my guide to the [best Pi Agent extensions](https://composio.dev/content/top-pi-extensions).

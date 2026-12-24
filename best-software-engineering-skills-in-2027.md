@@ -3,11 +3,11 @@ title: "Best Software Engineering Skills for Claude, Codex, Antigravity, and Gro
 last_synced: 2026-12-24T09:12:39Z
 ---
 
-A coding agent can write code quickly, but it can also skip the plan, forget the tests, or tell you that a task is complete when it is not. A skill helps with this problem because it gives the agent a set of written steps for one type of work, and the agent reads them when it needs them.
+I use Claude Code every day, and it writes code much faster than I can. But I still have to watch it, because it can skip the plan, forget the tests, or tell me that a task is complete when it is not. I do not want to type the same instructions in each session, so I use skills to give it those instructions one time.
 
-A skill is a folder with a `SKILL.md` file in it. Claude Code, Codex, Antigravity, and Grok Build all read this format, so you can install one skill and use it in all four tools. If skills are new to you, read [how Claude skills work](https://composio.dev/content/what-are-claude-skills-and-how-do-they-work) first.
+A skill is a folder with a `SKILL.md` file in it, and the agent reads the file when your task needs it. Claude Code, Codex, Antigravity, and Grok Build all read this format, so you can install one skill and use it in all four tools. If skills are new to you, read [how Claude skills work](https://composio.dev/content/what-are-claude-skills-and-how-do-they-work) first.
 
-There are now thousands of skills on GitHub, and many of them do the same work. We looked at 32 repositories, and we chose 10 that are open source, active, and useful for daily software work.
+The difficult part is to choose, because there are thousands of skills on GitHub and many of them do the same work. So we looked at 32 repositories, checked who maintains them, and read what developers say about them on Reddit and Hacker News, including the complaints. These are the 10 that I would choose from, and I also tell you when a skill is not for you.
 
 **Key points**
 

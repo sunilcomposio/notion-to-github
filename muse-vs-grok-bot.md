@@ -193,7 +193,7 @@ The answers might be in Gmail, Slack and Linear. I'd ask both agents to prepare 
 
 With [Muse connectors](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/), you can give Muse access to supported services. You can also add a custom connector if you need an app that Muse doesn't offer directly.
 
-Grok Bot can use connected apps, plugins and its browser. One detail is easy to miss when you set up a routine. [Grok Bot handles some triggers separately](https://docs.grok.com/grok-bot/routine-triggers) from the tools it uses to read or post information. If your Bot can read a Slack thread, you may still need to connect Slack through Grok Build before a new message can start a routine.
+Grok Bot can use connected apps, [plugins](https://composio.dev/content/best-grok-bot-plugins) and its browser. One detail is easy to miss when you set up a routine. [Grok Bot handles some triggers separately](https://docs.grok.com/grok-bot/routine-triggers) from the tools it uses to read or post information. If your Bot can read a Slack thread, you may still need to connect Slack through Grok Build before a new message can start a routine.
 
 #### Can you connect your own tools?
 
@@ -475,7 +475,7 @@ Yes, if the task runs on their cloud computers. [Muse](https://muse.ai/) and [Gr
 
 ### Can I connect the same apps to both agents?
 
-Yes. You can add Composio to both agents and authorize the same app accounts where your organization permits it. If you're setting up an event-based routine in Grok Bot, check its [trigger requirements](https://docs.grok.com/grok-bot/routine-triggers) separately.
+Yes. You can add Composio to both agents and [authorize the same app accounts](https://composio.dev/content/avoid-reconnecting-connectors-across-agent) where your organization permits it. If you're setting up an event-based routine in Grok Bot, check its [trigger requirements](https://docs.grok.com/grok-bot/routine-triggers) separately.
 
 ### Can I use Muse on the web?
 
@@ -488,3 +488,11 @@ Yes. Muse can interact with supported desktop applications and local files when 
 ### Which is better for business automation, Muse or Grok Bot?
 
 I'd choose Grok Bot for workflows that need to start when a customer sends an email, a GitHub build fails or a Linear issue changes status. Muse is a good starting point for recurring reports, personal productivity and scheduled research.
+
+## Related reading
+
+- [A Guide to Grok Bot: How xAI's Always-On AI Teammates Work](https://composio.dev/content/guide-to-frok-bot)
+- [ChatGPT Dots vs Grok Bot: My honest comparison after 100 hours of usage](https://composio.dev/content/chatgpt-dots-vs-grok-bots)
+- [How to Connect Multiple Gmail Accounts to Grok Bot](https://composio.dev/content/how-to-connect-multiple-gmail-google-accounts-to-grok-bot)
+- [How to Connect Multiple Outlook Accounts to Grok Bot](https://composio.dev/content/how-to-connect-multiple-outlook-accounts-to-grok-bot)
+

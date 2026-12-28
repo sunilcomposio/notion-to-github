@@ -1,10 +1,22 @@
-# Why engineering teams keep building MCP gateways
+# Build vs. Buy MCP Gateway: Uber, DoorDash, Roblox, Sierra, Databricks
 
-Sierra, Roblox, DoorDash, Uber, and Databricks have published approaches to governing how agents reach company systems. Their architectures differ, but the recurring decision is the same: put a shared control point between an agent and the tools it can use.
+In an internal security test at Roblox, a hidden instruction in a GitHub issue got a coding agent to upload credentials to a public repository. At Uber, teams were building their own MCP integrations, which duplicated infrastructure and left tools hard to find. Uber’s shared gateway now hosts more than 800 MCP servers and 5,000 tools.
 
-For platform teams designing an internal MCP gateway, these accounts are useful design references. They show where a proxy is sufficient, where policy needs application context, and where operating the gateway becomes an ongoing product responsibility.
+Leaked credentials and tool sprawl are what push platform teams into a build vs. buy MCP gateway decision. This review looks at how Uber, DoorDash, Roblox, Sierra, and Databricks approached it, what each design controls, and what a team takes on when it builds its own.
 
-This review compares five engineering problems: credential custody and identity, permissions on business data, tool discovery, usage limits, and safe operation as tools and policies change. The published accounts emphasize different problems; an omitted feature is not evidence that a company lacks it.
+The published accounts emphasize different problems, so a feature missing here is not evidence that a company lacks it.
+
+## How five companies approached the MCP gateway
+
+| Company | Build or buy | Problem it had to solve | Design choice worth noting |
+|---|---|---|---|
+| Uber | Built in-house | Teams built their own MCP integrations, duplicating infrastructure and making tools hard to find | Exposes existing APIs as MCP tools. Every tool starts disabled until its owner approves it. Now hosts 800+ MCP servers and 5,000+ tools |
+| DoorDash | Built in-house | Each team would otherwise build its own authentication, credential storage, and logging | Groups approved tools into task bundles and checks permissions at discovery and at call time. 200+ registered MCP servers |
+| Roblox | In-house credential architecture | A coding agent uploaded credentials to a public repository in an internal test | A broker gets short-lived access, and the gateway attaches vendor credentials outside the agent |
+| Sierra | Built in-house | An agent helping one customer could read and reuse another customer’s sensitive data | Classifies data in three stages and blocks sensitive data about more than one customer in a session |
+| Databricks | Sells a gateway (Unity Gateway) | Governing models and tools in one system | Shared permissions, auditing, and spending policies, with on-behalf-of user access on supported paths |
+
+If you are leaning toward buying, see how [Composio’s MCP gateway](https://composio.dev/mcp-gateway) handles credentials, access policies, and audit trails.
 
 ## What an MCP gateway controls
 
@@ -114,6 +126,8 @@ These choices interact. A well-scoped tool can still use an overprivileged servi
 
 Two requests from our enterprise conversations show what this work involves.
 
+Want these controls without running the infrastructure yourself? [Explore Composio’s MCP gateway](https://composio.dev/mcp-gateway).
+
 ## Permission needs a volume limit
 
 One enterprise team I talked to wanted to limit how much agents could use paid APIs during operational investigations. The tools were already useful, but the team wanted a clear usage allowance and approval before a user could exceed it.
@@ -183,3 +197,5 @@ A procurement agent could check an invoice against a purchase order, review deli
 Teams still need to understand their applications, test these workflows, and decide where people must review or approve the work. A gateway cannot make those business decisions for them.
 
 A well-run gateway lets teams reuse connections, access policies, and controls across workflows. They can spend more time improving investigations, account plans, and procurement reviews because each new agent can use the shared infrastructure without starting another integration project.
+
+Still weighing build vs. buy? Compare the costs in our guide to [building vs. buying an enterprise MCP gateway](https://composio.dev/content/building-vs-buying-an-enterprise-mcp-gateway), or see what [Composio’s MCP gateway](https://composio.dev/mcp-gateway) covers.
